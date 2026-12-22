@@ -1,0 +1,699 @@
+{
+  "Name": "Miscellaneous",
+  "Tag": "miscellaneous",
+  "Operations": [
+    {
+      "Name": "GetGitignoreTemplateInfo",
+      "OperationId": "getGitignoreTemplateInfo",
+      "Method": "GET",
+      "Path": "/api/v1/gitignore/templates/{name}",
+      "Description": "Returns information about a gitignore template",
+      "PathParameters": [
+        {
+          "Name": "name",
+          "Argument": "name",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GitignoreTemplateInfo"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetLabelTemplateInfo",
+      "OperationId": "getLabelTemplateInfo",
+      "Method": "GET",
+      "Path": "/api/v1/label/templates/{name}",
+      "Description": "Returns all labels in a template",
+      "PathParameters": [
+        {
+          "Name": "name",
+          "Argument": "name",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "LabelTemplate"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetLicenseTemplateInfo",
+      "OperationId": "getLicenseTemplateInfo",
+      "Method": "GET",
+      "Path": "/api/v1/licenses/{name}",
+      "Description": "Returns information about a license template",
+      "PathParameters": [
+        {
+          "Name": "name",
+          "Argument": "name",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "LicenseTemplateInfo"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetNodeInfo",
+      "OperationId": "getNodeInfo",
+      "Method": "GET",
+      "Path": "/api/v1/nodeinfo",
+      "Description": "Returns the nodeinfo of the Forgejo application",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "NodeInfo"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetSSHSigningKey",
+      "OperationId": "getSSHSigningKey",
+      "Method": "GET",
+      "Path": "/api/v1/signing-key.ssh",
+      "Description": "Get default signing-key.ssh",
+      "Response": {
+        "ContentType": "text/plain",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetSigningKey",
+      "OperationId": "getSigningKey",
+      "Method": "GET",
+      "Path": "/api/v1/signing-key.gpg",
+      "Description": "Get default signing-key.gpg",
+      "Response": {
+        "ContentType": "text/plain",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetVersion",
+      "OperationId": "getVersion",
+      "Method": "GET",
+      "Path": "/api/v1/version",
+      "Description": "Returns the version of the running application",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ServerVersion"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "ListGitignoresTemplates",
+      "OperationId": "listGitignoresTemplates",
+      "Method": "GET",
+      "Path": "/api/v1/gitignore/templates",
+      "Description": "Returns a list of all gitignore templates",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "String"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "ListLabelTemplates",
+      "OperationId": "listLabelTemplates",
+      "Method": "GET",
+      "Path": "/api/v1/label/templates",
+      "Description": "Returns a list of all label templates",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "String"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "ListLicenseTemplates",
+      "OperationId": "listLicenseTemplates",
+      "Method": "GET",
+      "Path": "/api/v1/licenses",
+      "Description": "Returns a list of all license templates",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "LicensesTemplateListEntry"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "RenderMarkdown",
+      "OperationId": "renderMarkdown",
+      "Method": "POST",
+      "Path": "/api/v1/markdown",
+      "Description": "Render a markdown document as HTML",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "MarkdownOption"
+        }
+      },
+      "Response": {
+        "ContentType": "text/html",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "RenderMarkdownRaw",
+      "OperationId": "renderMarkdownRaw",
+      "Method": "POST",
+      "Path": "/api/v1/markdown/raw",
+      "Description": "Render raw markdown as HTML",
+      "Request": {
+        "ContentType": "text/plain",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "Response": {
+        "ContentType": "text/html",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "RenderMarkup",
+      "OperationId": "renderMarkup",
+      "Method": "POST",
+      "Path": "/api/v1/markup",
+      "Description": "Render a markup document as HTML",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "MarkupOption"
+        }
+      },
+      "Response": {
+        "ContentType": "text/html",
+        "Type": {
+          "Type": "RawFile"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GitignoreTemplateInfo",
+      "SchemaName": "GitignoreTemplateInfo",
+      "Description": "GitignoreTemplateInfo name and text of a gitignore template",
+      "Fields": [
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Source",
+          "JsonName": "source",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "LabelTemplate",
+      "SchemaName": "LabelTemplate",
+      "Description": "LabelTemplate info of a Label template",
+      "Fields": [
+        {
+          "Name": "Color",
+          "JsonName": "color",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Exclusive",
+          "JsonName": "exclusive",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "LicenseTemplateInfo",
+      "SchemaName": "LicenseTemplateInfo",
+      "Description": "LicensesInfo contains information about a License",
+      "Fields": [
+        {
+          "Name": "Body",
+          "JsonName": "body",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Implementation",
+          "JsonName": "implementation",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Key",
+          "JsonName": "key",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "LicensesTemplateListEntry",
+      "SchemaName": "LicensesTemplateListEntry",
+      "Description": "LicensesListEntry is used for the API",
+      "Fields": [
+        {
+          "Name": "Key",
+          "JsonName": "key",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "MarkdownOption",
+      "SchemaName": "MarkdownOption",
+      "Description": "MarkdownOption markdown options",
+      "Fields": [
+        {
+          "Name": "Context",
+          "JsonName": "Context",
+          "Description": "Context to render\n\nin: body",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Mode",
+          "JsonName": "Mode",
+          "Description": "Mode to render (comment, gfm, markdown)\n\nin: body",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Text",
+          "JsonName": "Text",
+          "Description": "Text markdown to render\n\nin: body",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Wiki",
+          "JsonName": "Wiki",
+          "Description": "Is it a wiki page ?\n\nin: body",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "MarkupOption",
+      "SchemaName": "MarkupOption",
+      "Description": "MarkupOption markup options",
+      "Fields": [
+        {
+          "Name": "BranchPath",
+          "JsonName": "BranchPath",
+          "Description": "The current branch path where the form gets posted\n\nin: body",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Context",
+          "JsonName": "Context",
+          "Description": "Context to render\n\nin: body",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "FilePath",
+          "JsonName": "FilePath",
+          "Description": "File path for detecting extension in file mode\n\nin: body",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Mode",
+          "JsonName": "Mode",
+          "Description": "Mode to render (comment, gfm, markdown, file)\n\nin: body",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Text",
+          "JsonName": "Text",
+          "Description": "Text markup to render\n\nin: body",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Wiki",
+          "JsonName": "Wiki",
+          "Description": "Is it a wiki page ?\n\nin: body",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "NodeInfo",
+      "SchemaName": "NodeInfo",
+      "Description": "NodeInfo contains standardized way of exposing metadata about a server running one of the distributed social networks",
+      "Fields": [
+        {
+          "Name": "Metadata",
+          "JsonName": "metadata",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "OpenRegistrations",
+          "JsonName": "openRegistrations",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Protocols",
+          "JsonName": "protocols",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Services",
+          "JsonName": "services",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "NodeInfoServices"
+          }
+        },
+        {
+          "Name": "Software",
+          "JsonName": "software",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "NodeInfoSoftware"
+          }
+        },
+        {
+          "Name": "Usage",
+          "JsonName": "usage",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "NodeInfoUsage"
+          }
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "NodeInfoServices",
+      "SchemaName": "NodeInfoServices",
+      "Description": "NodeInfoServices contains the third party sites this server can connect to via their application API",
+      "Fields": [
+        {
+          "Name": "Inbound",
+          "JsonName": "inbound",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Outbound",
+          "JsonName": "outbound",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "NodeInfoSoftware",
+      "SchemaName": "NodeInfoSoftware",
+      "Description": "NodeInfoSoftware contains Metadata about server software in use",
+      "Fields": [
+        {
+          "Name": "Homepage",
+          "JsonName": "homepage",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Repository",
+          "JsonName": "repository",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "NodeInfoUsage",
+      "SchemaName": "NodeInfoUsage",
+      "Description": "NodeInfoUsage contains usage statistics for this server",
+      "Fields": [
+        {
+          "Name": "LocalComments",
+          "JsonName": "localComments",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "LocalPosts",
+          "JsonName": "localPosts",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Users",
+          "JsonName": "users",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "NodeInfoUsageUsers"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "NodeInfoUsageUsers",
+      "SchemaName": "NodeInfoUsageUsers",
+      "Description": "NodeInfoUsageUsers contains statistics about the users of this server",
+      "Fields": [
+        {
+          "Name": "ActiveHalfyear",
+          "JsonName": "activeHalfyear",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "ActiveMonth",
+          "JsonName": "activeMonth",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Total",
+          "JsonName": "total",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ServerVersion",
+      "SchemaName": "ServerVersion",
+      "Description": "ServerVersion wraps the version of the server",
+      "Fields": [
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    }
+  ]
+}

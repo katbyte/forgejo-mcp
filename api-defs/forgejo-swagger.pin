@@ -1,0 +1,5 @@
+# The Forgejo API document sdk/forgejo is generated from: its version, the published image whose server serves it at /swagger.v1.json, and the sha256 of its content.
+# Written by api-defs/get.sh --repin, read by api-defs/get.sh. The document is fetched from a running server of that image and is not kept in this repository.
+version=15.0.14
+image=codeberg.org/forgejo/forgejo:15.0.14
+sha256=dac3592130aba0005ed112e456ae879ff54410b90c1e6dceb6bfdda54f329104

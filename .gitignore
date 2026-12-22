@@ -1,0 +1,15 @@
+.claude/
+.DS_Store
+.idea/
+dist/
+/forgejo-mcp
+.tools/bin/
+.tools/cache/
+.tools/venv/
+.tools/npm/
+__pycache__/
+.env
+.forgejo-mcp
+.testenv*.sh
+.coverage/
+api-defs/forgejo-swagger-*.json

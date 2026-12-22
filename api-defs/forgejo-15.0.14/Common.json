@@ -1,0 +1,3365 @@
+{
+  "Name": "Common",
+  "Models": [
+    {
+      "Name": "APIError",
+      "SchemaName": "APIError",
+      "Description": "APIError is an api error with a message",
+      "Fields": [
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "APIForbiddenError",
+      "SchemaName": "APIForbiddenError",
+      "Fields": [
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "APIInternalServerError",
+      "SchemaName": "APIInternalServerError",
+      "Fields": [
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "APIInvalidTopicsError",
+      "SchemaName": "APIInvalidTopicsError",
+      "Fields": [
+        {
+          "Name": "InvalidTopics",
+          "JsonName": "invalidTopics",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "APINotFound",
+      "SchemaName": "APINotFound",
+      "Fields": [
+        {
+          "Name": "Errors",
+          "JsonName": "errors",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "APIRepoArchivedError",
+      "SchemaName": "APIRepoArchivedError",
+      "Fields": [
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "APIUnauthorizedError",
+      "SchemaName": "APIUnauthorizedError",
+      "Fields": [
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "APIValidationError",
+      "SchemaName": "APIValidationError",
+      "Fields": [
+        {
+          "Name": "Message",
+          "JsonName": "message",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ActionRunJob",
+      "SchemaName": "ActionRunJob",
+      "Description": "ActionRunJob represents a job of a run",
+      "Fields": [
+        {
+          "Name": "Attempt",
+          "JsonName": "attempt",
+          "Description": "How many times the job has been attempted including the current attempt.",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Handle",
+          "JsonName": "handle",
+          "Description": "Opaque identifier that uniquely identifies a single attempt of a job.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Description": "Identifier of this job.",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Description": "the action run job name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Needs",
+          "JsonName": "needs",
+          "Description": "the action run job needed ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "OwnerId",
+          "JsonName": "owner_id",
+          "Description": "the owner id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "RepoId",
+          "JsonName": "repo_id",
+          "Description": "the repository id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "RunsOn",
+          "JsonName": "runs_on",
+          "Description": "the action run job labels to run on",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Status",
+          "JsonName": "status",
+          "Description": "the action run job status",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "TaskId",
+          "JsonName": "task_id",
+          "Description": "the action run job latest task id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ActionRunner",
+      "SchemaName": "ActionRunner",
+      "Description": "ActionRunner represents a runner",
+      "Fields": [
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Description": "Description provides optional details about this runner.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Ephemeral",
+          "JsonName": "ephemeral",
+          "Description": "Indicates if runner is ephemeral runner",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Description": "ID uniquely identifies this runner.",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Labels",
+          "JsonName": "labels",
+          "Description": "Labels is a list of labels attached to this runner.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Description": "Name of the runner; not unique.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "OwnerId",
+          "JsonName": "owner_id",
+          "Description": "OwnerID is the identifier of the user or organization this runner belongs to. O if the runner is owned by a\nrepository.",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "RepoId",
+          "JsonName": "repo_id",
+          "Description": "RepoID is the identifier of the repository this runner belongs to. 0 if the runner belongs to a user or\norganization.",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Status",
+          "JsonName": "status",
+          "Description": "Status indicates whether this runner is offline, or active, for example.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Uuid",
+          "JsonName": "uuid",
+          "Description": "UUID uniquely identifies this runner.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Description": "Version is the self-reported version string of Forgejo Runner.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ActionVariable",
+      "SchemaName": "ActionVariable",
+      "Description": "ActionVariable return value of the query API",
+      "Fields": [
+        {
+          "Name": "Data",
+          "JsonName": "data",
+          "Description": "the value of the variable",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Description": "the name of the variable",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "OwnerId",
+          "JsonName": "owner_id",
+          "Description": "the owner to which the variable belongs",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "RepoId",
+          "JsonName": "repo_id",
+          "Description": "the repository to which the variable belongs",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Activity",
+      "SchemaName": "Activity",
+      "Fields": [
+        {
+          "Name": "ActUser",
+          "JsonName": "act_user",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "User"
+          }
+        },
+        {
+          "Name": "ActUserId",
+          "JsonName": "act_user_id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Comment",
+          "JsonName": "comment",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "Comment"
+          }
+        },
+        {
+          "Name": "CommentId",
+          "JsonName": "comment_id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Content",
+          "JsonName": "content",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Created",
+          "JsonName": "created",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "IsPrivate",
+          "JsonName": "is_private",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "OpType",
+          "JsonName": "op_type",
+          "Description": "the type of action",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "RefName",
+          "JsonName": "ref_name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Repo",
+          "JsonName": "repo",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "Repository"
+          }
+        },
+        {
+          "Name": "RepoId",
+          "JsonName": "repo_id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "UserId",
+          "JsonName": "user_id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ActivityPub",
+      "SchemaName": "ActivityPub",
+      "Description": "ActivityPub type",
+      "Fields": [
+        {
+          "Name": "Context",
+          "JsonName": "@context",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Attachment",
+      "SchemaName": "Attachment",
+      "Description": "Attachment a generic attachment",
+      "Fields": [
+        {
+          "Name": "BrowserDownloadUrl",
+          "JsonName": "browser_download_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "DownloadCount",
+          "JsonName": "download_count",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Size",
+          "JsonName": "size",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Uuid",
+          "JsonName": "uuid",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "BlockedUser",
+      "SchemaName": "BlockedUser",
+      "Fields": [
+        {
+          "Name": "BlockId",
+          "JsonName": "block_id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Comment",
+      "SchemaName": "Comment",
+      "Description": "Comment represents a comment on a commit or issue",
+      "Fields": [
+        {
+          "Name": "Assets",
+          "JsonName": "assets",
+          "Description": "The attachments to the comment",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "Attachment"
+            }
+          }
+        },
+        {
+          "Name": "Body",
+          "JsonName": "body",
+          "Description": "The body of the comment",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Description": "The time of the comment's creation",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "HtmlUrl",
+          "JsonName": "html_url",
+          "Description": "The HTML URL of the comment",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Description": "The identifier of the comment",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "IssueUrl",
+          "JsonName": "issue_url",
+          "Description": "The HTML URL of the issue if the comment is posted on an issue, else empty string",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "OriginalAuthor",
+          "JsonName": "original_author",
+          "Description": "The original author that posted the comment if it was not posted locally, else empty string",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "OriginalAuthorId",
+          "JsonName": "original_author_id",
+          "Description": "The ID of the original author that posted the comment if it was not posted locally, else 0",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "PullRequestUrl",
+          "JsonName": "pull_request_url",
+          "Description": "The HTML URL of the pull request if the comment is posted on a pull request, else empty string",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "UpdatedAt",
+          "JsonName": "updated_at",
+          "Description": "The time of the comment's update",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "User",
+          "JsonName": "user",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "User"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "CreateHookOption",
+      "SchemaName": "CreateHookOption",
+      "Description": "CreateHookOption options when create a hook",
+      "Fields": [
+        {
+          "Name": "Active",
+          "JsonName": "active",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "AuthorizationHeader",
+          "JsonName": "authorization_header",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "BranchFilter",
+          "JsonName": "branch_filter",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Config",
+          "JsonName": "config",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Events",
+          "JsonName": "events",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "CreateKeyOption",
+      "SchemaName": "CreateKeyOption",
+      "Description": "CreateKeyOption options when creating a key",
+      "Fields": [
+        {
+          "Name": "Key",
+          "JsonName": "key",
+          "Description": "An armored SSH key to add",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ReadOnly",
+          "JsonName": "read_only",
+          "Description": "Describe if the key has only read access or read/write",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Description": "Title of the key to add",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "CreateLabelOption",
+      "SchemaName": "CreateLabelOption",
+      "Description": "CreateLabelOption options for creating a label",
+      "Fields": [
+        {
+          "Name": "Color",
+          "JsonName": "color",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Exclusive",
+          "JsonName": "exclusive",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "IsArchived",
+          "JsonName": "is_archived",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "CreateOrUpdateSecretOption",
+      "SchemaName": "CreateOrUpdateSecretOption",
+      "Fields": [
+        {
+          "Name": "Data",
+          "JsonName": "data",
+          "Description": "Data of the secret. Special characters will be retained. Line endings will be normalized to LF to match the\nbehaviour of browsers. Encode the data with Base64 if line endings should be retained.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "CreateOrgOption",
+      "SchemaName": "CreateOrgOption",
+      "Description": "CreateOrgOption options for creating an organization",
+      "Fields": [
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Email",
+          "JsonName": "email",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "FullName",
+          "JsonName": "full_name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Location",
+          "JsonName": "location",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "RepoAdminChangeTeamAccess",
+          "JsonName": "repo_admin_change_team_access",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Username",
+          "JsonName": "username",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Visibility",
+          "JsonName": "visibility",
+          "Description": "possible values are `public` (default), `limited` or `private`",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Website",
+          "JsonName": "website",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "CreateRepoOption",
+      "SchemaName": "CreateRepoOption",
+      "Description": "CreateRepoOption options when creating repository",
+      "Fields": [
+        {
+          "Name": "AutoInit",
+          "JsonName": "auto_init",
+          "Description": "Whether the repository should be auto-initialized?",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "DefaultBranch",
+          "JsonName": "default_branch",
+          "Description": "DefaultBranch of the repository (used when initializes and in template)",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Description": "Description of the repository to create",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Gitignores",
+          "JsonName": "gitignores",
+          "Description": "Gitignores to use",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "IssueLabels",
+          "JsonName": "issue_labels",
+          "Description": "Label-Set to use",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "License",
+          "JsonName": "license",
+          "Description": "License to use",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Description": "Name of the repository to create",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ObjectFormatName",
+          "JsonName": "object_format_name",
+          "Description": "ObjectFormatName of the underlying git repository",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Private",
+          "JsonName": "private",
+          "Description": "Whether the repository is private",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Readme",
+          "JsonName": "readme",
+          "Description": "Readme of the repository to create",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Template",
+          "JsonName": "template",
+          "Description": "Whether the repository is template",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "TrustModel",
+          "JsonName": "trust_model",
+          "Description": "TrustModel of the repository",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "CreateVariableOption",
+      "SchemaName": "CreateVariableOption",
+      "Fields": [
+        {
+          "Name": "Value",
+          "JsonName": "value",
+          "Description": "Value of the variable to create. Special characters will be retained. Line endings will be normalized to LF to\nmatch the behaviour of browsers. Encode the data with Base64 if line endings should be retained.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "DeleteEmailOption",
+      "SchemaName": "DeleteEmailOption",
+      "Description": "DeleteEmailOption options when deleting email addresses",
+      "Fields": [
+        {
+          "Name": "Emails",
+          "JsonName": "emails",
+          "Description": "email addresses to delete",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "EditAttachmentOptions",
+      "SchemaName": "EditAttachmentOptions",
+      "Description": "EditAttachmentOptions options for editing attachments",
+      "Fields": [
+        {
+          "Name": "BrowserDownloadUrl",
+          "JsonName": "browser_download_url",
+          "Description": "(Can only be set if existing attachment is of external type)",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "EditHookOption",
+      "SchemaName": "EditHookOption",
+      "Description": "EditHookOption options when modify one hook",
+      "Fields": [
+        {
+          "Name": "Active",
+          "JsonName": "active",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "AuthorizationHeader",
+          "JsonName": "authorization_header",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "BranchFilter",
+          "JsonName": "branch_filter",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Config",
+          "JsonName": "config",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Events",
+          "JsonName": "events",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "EditLabelOption",
+      "SchemaName": "EditLabelOption",
+      "Description": "EditLabelOption options for editing a label",
+      "Fields": [
+        {
+          "Name": "Color",
+          "JsonName": "color",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Exclusive",
+          "JsonName": "exclusive",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "IsArchived",
+          "JsonName": "is_archived",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "Email",
+      "SchemaName": "Email",
+      "Description": "Email an email address belonging to a user",
+      "Fields": [
+        {
+          "Name": "Email",
+          "JsonName": "email",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Primary",
+          "JsonName": "primary",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "UserId",
+          "JsonName": "user_id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Username",
+          "JsonName": "username",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Verified",
+          "JsonName": "verified",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ExternalTracker",
+      "SchemaName": "ExternalTracker",
+      "Description": "ExternalTracker represents settings for external tracker",
+      "Fields": [
+        {
+          "Name": "ExternalTrackerFormat",
+          "JsonName": "external_tracker_format",
+          "Description": "External Issue Tracker URL Format. Use the placeholders {user}, {repo} and {index} for the username, repository name and issue index.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ExternalTrackerRegexpPattern",
+          "JsonName": "external_tracker_regexp_pattern",
+          "Description": "External Issue Tracker issue regular expression",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ExternalTrackerStyle",
+          "JsonName": "external_tracker_style",
+          "Description": "External Issue Tracker Number Format, either `numeric`, `alphanumeric`, or `regexp`",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ExternalTrackerUrl",
+          "JsonName": "external_tracker_url",
+          "Description": "URL of external issue tracker.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "ExternalWiki",
+      "SchemaName": "ExternalWiki",
+      "Description": "ExternalWiki represents setting for external wiki",
+      "Fields": [
+        {
+          "Name": "ExternalWikiUrl",
+          "JsonName": "external_wiki_url",
+          "Description": "URL of external wiki.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Hook",
+      "SchemaName": "Hook",
+      "Description": "Hook a hook is a web hook when one repository changed",
+      "Fields": [
+        {
+          "Name": "Active",
+          "JsonName": "active",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "AuthorizationHeader",
+          "JsonName": "authorization_header",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "BranchFilter",
+          "JsonName": "branch_filter",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Config",
+          "JsonName": "config",
+          "Description": "Deprecated: use Metadata instead",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "ContentType",
+          "JsonName": "content_type",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Events",
+          "JsonName": "events",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Metadata",
+          "JsonName": "metadata",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "UpdatedAt",
+          "JsonName": "updated_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "InternalTracker",
+      "SchemaName": "InternalTracker",
+      "Description": "InternalTracker represents settings for internal tracker",
+      "Fields": [
+        {
+          "Name": "AllowOnlyContributorsToTrackTime",
+          "JsonName": "allow_only_contributors_to_track_time",
+          "Description": "Let only contributors track time (Built-in issue tracker)",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "EnableIssueDependencies",
+          "JsonName": "enable_issue_dependencies",
+          "Description": "Enable dependencies for issues and pull requests (Built-in issue tracker)",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "EnableTimeTracker",
+          "JsonName": "enable_time_tracker",
+          "Description": "Enable time tracking (Built-in issue tracker)",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Issue",
+      "SchemaName": "Issue",
+      "Description": "Issue represents an issue in a repository",
+      "Fields": [
+        {
+          "Name": "Assets",
+          "JsonName": "assets",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "Attachment"
+            }
+          }
+        },
+        {
+          "Name": "Assignee",
+          "JsonName": "assignee",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "User"
+          }
+        },
+        {
+          "Name": "Assignees",
+          "JsonName": "assignees",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "User"
+            }
+          }
+        },
+        {
+          "Name": "Body",
+          "JsonName": "body",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ClosedAt",
+          "JsonName": "closed_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Comments",
+          "JsonName": "comments",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "DueDate",
+          "JsonName": "due_date",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "HtmlUrl",
+          "JsonName": "html_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "IsLocked",
+          "JsonName": "is_locked",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Labels",
+          "JsonName": "labels",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "Label"
+            }
+          }
+        },
+        {
+          "Name": "Milestone",
+          "JsonName": "milestone",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "Milestone"
+          }
+        },
+        {
+          "Name": "Number",
+          "JsonName": "number",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "OriginalAuthor",
+          "JsonName": "original_author",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "OriginalAuthorId",
+          "JsonName": "original_author_id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "PinOrder",
+          "JsonName": "pin_order",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "PullRequest",
+          "JsonName": "pull_request",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "PullRequestMeta"
+          }
+        },
+        {
+          "Name": "Ref",
+          "JsonName": "ref",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Repository",
+          "JsonName": "repository",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RepositoryMeta"
+          }
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "UpdatedAt",
+          "JsonName": "updated_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "User",
+          "JsonName": "user",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "User"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Label",
+      "SchemaName": "Label",
+      "Description": "Label a label to an issue or a pr",
+      "Fields": [
+        {
+          "Name": "Color",
+          "JsonName": "color",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Exclusive",
+          "JsonName": "exclusive",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "IsArchived",
+          "JsonName": "is_archived",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Milestone",
+      "SchemaName": "Milestone",
+      "Description": "Milestone milestone is a collection of issues on one repository",
+      "Fields": [
+        {
+          "Name": "ClosedAt",
+          "JsonName": "closed_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "ClosedIssues",
+          "JsonName": "closed_issues",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "DueOn",
+          "JsonName": "due_on",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "OpenIssues",
+          "JsonName": "open_issues",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "UpdatedAt",
+          "JsonName": "updated_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Organization",
+      "SchemaName": "Organization",
+      "Description": "Organization represents an organization",
+      "Fields": [
+        {
+          "Name": "AvatarUrl",
+          "JsonName": "avatar_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Email",
+          "JsonName": "email",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "FullName",
+          "JsonName": "full_name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Location",
+          "JsonName": "location",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "RepoAdminChangeTeamAccess",
+          "JsonName": "repo_admin_change_team_access",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Username",
+          "JsonName": "username",
+          "Description": "deprecated",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Visibility",
+          "JsonName": "visibility",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Website",
+          "JsonName": "website",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Permission",
+      "SchemaName": "Permission",
+      "Description": "Permission represents a set of permissions",
+      "Fields": [
+        {
+          "Name": "Admin",
+          "JsonName": "admin",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Pull",
+          "JsonName": "pull",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Push",
+          "JsonName": "push",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PublicKey",
+      "SchemaName": "PublicKey",
+      "Description": "PublicKey publickey is a user key to push code to repository",
+      "Fields": [
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Fingerprint",
+          "JsonName": "fingerprint",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Key",
+          "JsonName": "key",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "KeyType",
+          "JsonName": "key_type",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ReadOnly",
+          "JsonName": "read_only",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "User",
+          "JsonName": "user",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "User"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PullRequestMeta",
+      "SchemaName": "PullRequestMeta",
+      "Description": "PullRequestMeta PR info if an issue is a PR",
+      "Fields": [
+        {
+          "Name": "Draft",
+          "JsonName": "draft",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "HtmlUrl",
+          "JsonName": "html_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Merged",
+          "JsonName": "merged",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "MergedAt",
+          "JsonName": "merged_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "QuotaGroup",
+      "SchemaName": "QuotaGroup",
+      "Description": "QuotaGroup represents a quota group",
+      "Fields": [
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Description": "Name of the group",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Rules",
+          "JsonName": "rules",
+          "Description": "Rules associated with the group",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "QuotaRuleInfo"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "QuotaInfo",
+      "SchemaName": "QuotaInfo",
+      "Description": "QuotaInfo represents information about a user's quota",
+      "Fields": [
+        {
+          "Name": "Groups",
+          "JsonName": "groups",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "QuotaGroup"
+            }
+          }
+        },
+        {
+          "Name": "Used",
+          "JsonName": "used",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "QuotaUsed"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "QuotaRuleInfo",
+      "SchemaName": "QuotaRuleInfo",
+      "Description": "QuotaRuleInfo contains information about a quota rule",
+      "Fields": [
+        {
+          "Name": "Limit",
+          "JsonName": "limit",
+          "Description": "The limit set by the rule",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Description": "Name of the rule (only shown to admins)",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Subjects",
+          "JsonName": "subjects",
+          "Description": "Subjects the rule affects",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "QuotaUsed",
+      "SchemaName": "QuotaUsed",
+      "Description": "QuotaUsed represents the quota usage of a user",
+      "Fields": [
+        {
+          "Name": "Size",
+          "JsonName": "size",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "QuotaUsedSize"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "QuotaUsedArtifact",
+      "SchemaName": "QuotaUsedArtifact",
+      "Description": "QuotaUsedArtifact represents an artifact counting towards a user's quota",
+      "Fields": [
+        {
+          "Name": "HtmlUrl",
+          "JsonName": "html_url",
+          "Description": "HTML URL to the action run containing the artifact",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Description": "Name of the artifact",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Size",
+          "JsonName": "size",
+          "Description": "Size of the artifact (compressed)",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "QuotaUsedAttachment",
+      "SchemaName": "QuotaUsedAttachment",
+      "Description": "QuotaUsedAttachment represents an attachment counting towards a user's quota",
+      "Fields": [
+        {
+          "Name": "ApiUrl",
+          "JsonName": "api_url",
+          "Description": "API URL for the attachment",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ContainedIn",
+          "JsonName": "contained_in",
+          "Description": "Context for the attachment: URLs to the containing object",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "QuotaUsedAttachmentContainedIn"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Description": "Filename of the attachment",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Size",
+          "JsonName": "size",
+          "Description": "Size of the attachment (in bytes)",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "QuotaUsedAttachmentContainedIn",
+      "Description": "Context for the attachment: URLs to the containing object",
+      "Fields": [
+        {
+          "Name": "ApiUrl",
+          "JsonName": "api_url",
+          "Description": "API URL for the object that contains this attachment",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "HtmlUrl",
+          "JsonName": "html_url",
+          "Description": "HTML URL for the object that contains this attachment",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "QuotaUsedPackage",
+      "SchemaName": "QuotaUsedPackage",
+      "Description": "QuotaUsedPackage represents a package counting towards a user's quota",
+      "Fields": [
+        {
+          "Name": "HtmlUrl",
+          "JsonName": "html_url",
+          "Description": "HTML URL to the package version",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Description": "Name of the package",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Size",
+          "JsonName": "size",
+          "Description": "Size of the package version",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Description": "Type of the package",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Description": "Version of the package",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "QuotaUsedSize",
+      "SchemaName": "QuotaUsedSize",
+      "Description": "QuotaUsedSize represents the size-based quota usage of a user",
+      "Fields": [
+        {
+          "Name": "Assets",
+          "JsonName": "assets",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "QuotaUsedSizeAssets"
+          }
+        },
+        {
+          "Name": "Git",
+          "JsonName": "git",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "QuotaUsedSizeGit"
+          }
+        },
+        {
+          "Name": "Repos",
+          "JsonName": "repos",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "QuotaUsedSizeRepos"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "QuotaUsedSizeAssets",
+      "SchemaName": "QuotaUsedSizeAssets",
+      "Description": "QuotaUsedSizeAssets represents the size-based asset usage of a user",
+      "Fields": [
+        {
+          "Name": "Artifacts",
+          "JsonName": "artifacts",
+          "Description": "Storage size used for the user's artifacts",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Attachments",
+          "JsonName": "attachments",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "QuotaUsedSizeAssetsAttachments"
+          }
+        },
+        {
+          "Name": "Packages",
+          "JsonName": "packages",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "QuotaUsedSizeAssetsPackages"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "QuotaUsedSizeAssetsAttachments",
+      "SchemaName": "QuotaUsedSizeAssetsAttachments",
+      "Description": "QuotaUsedSizeAssetsAttachments represents the size-based attachment quota usage of a user",
+      "Fields": [
+        {
+          "Name": "Issues",
+          "JsonName": "issues",
+          "Description": "Storage size used for the user's issue & comment attachments",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Releases",
+          "JsonName": "releases",
+          "Description": "Storage size used for the user's release attachments",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "QuotaUsedSizeAssetsPackages",
+      "SchemaName": "QuotaUsedSizeAssetsPackages",
+      "Description": "QuotaUsedSizeAssetsPackages represents the size-based package quota usage of a user",
+      "Fields": [
+        {
+          "Name": "All",
+          "JsonName": "all",
+          "Description": "Storage suze used for the user's packages",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "QuotaUsedSizeGit",
+      "SchemaName": "QuotaUsedSizeGit",
+      "Description": "QuotaUsedSizeGit represents the size-based git (lfs) quota usage of a user",
+      "Fields": [
+        {
+          "Name": "LFS",
+          "JsonName": "LFS",
+          "Description": "Storage size of the user's Git LFS objects",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "QuotaUsedSizeRepos",
+      "SchemaName": "QuotaUsedSizeRepos",
+      "Description": "QuotaUsedSizeRepos represents the size-based repository quota usage of a user",
+      "Fields": [
+        {
+          "Name": "Private",
+          "JsonName": "private",
+          "Description": "Storage size of the user's private repositories",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Public",
+          "JsonName": "public",
+          "Description": "Storage size of the user's public repositories",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "RegisterRunnerOptions",
+      "SchemaName": "RegisterRunnerOptions",
+      "Fields": [
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Description": "Description of the runner to register.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Ephemeral",
+          "JsonName": "ephemeral",
+          "Description": "Register as ephemeral runner https://forgejo.org/docs/latest/admin/actions/security/#ephemeral-runner",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Description": "Name of the runner to register. The name of the runner does not have to be unique.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "RegisterRunnerResponse",
+      "SchemaName": "RegisterRunnerResponse",
+      "Fields": [
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Token",
+          "JsonName": "token",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Uuid",
+          "JsonName": "uuid",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "RegistrationToken",
+      "SchemaName": "RegistrationToken",
+      "Description": "RegistrationToken is a string used to register a runner with a server",
+      "Fields": [
+        {
+          "Name": "Token",
+          "JsonName": "token",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "RepoTransfer",
+      "SchemaName": "RepoTransfer",
+      "Description": "RepoTransfer represents a pending repo transfer",
+      "Fields": [
+        {
+          "Name": "Doer",
+          "JsonName": "doer",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "User"
+          }
+        },
+        {
+          "Name": "Recipient",
+          "JsonName": "recipient",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "User"
+          }
+        },
+        {
+          "Name": "Teams",
+          "JsonName": "teams",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "Team"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Repository",
+      "SchemaName": "Repository",
+      "Description": "Repository represents a repository",
+      "Fields": [
+        {
+          "Name": "AllowFastForwardOnlyMerge",
+          "JsonName": "allow_fast_forward_only_merge",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "AllowMergeCommits",
+          "JsonName": "allow_merge_commits",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "AllowRebase",
+          "JsonName": "allow_rebase",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "AllowRebaseExplicit",
+          "JsonName": "allow_rebase_explicit",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "AllowRebaseUpdate",
+          "JsonName": "allow_rebase_update",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "AllowSquashMerge",
+          "JsonName": "allow_squash_merge",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Archived",
+          "JsonName": "archived",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ArchivedAt",
+          "JsonName": "archived_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "AvatarUrl",
+          "JsonName": "avatar_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "CloneUrl",
+          "JsonName": "clone_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "DefaultAllowMaintainerEdit",
+          "JsonName": "default_allow_maintainer_edit",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "DefaultBranch",
+          "JsonName": "default_branch",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "DefaultDeleteBranchAfterMerge",
+          "JsonName": "default_delete_branch_after_merge",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "DefaultMergeStyle",
+          "JsonName": "default_merge_style",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "DefaultUpdateStyle",
+          "JsonName": "default_update_style",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Empty",
+          "JsonName": "empty",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ExternalTracker",
+          "JsonName": "external_tracker",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ExternalTracker"
+          }
+        },
+        {
+          "Name": "ExternalWiki",
+          "JsonName": "external_wiki",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "ExternalWiki"
+          }
+        },
+        {
+          "Name": "Fork",
+          "JsonName": "fork",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ForksCount",
+          "JsonName": "forks_count",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "FullName",
+          "JsonName": "full_name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "GloballyEditableWiki",
+          "JsonName": "globally_editable_wiki",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "HasActions",
+          "JsonName": "has_actions",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "HasIssues",
+          "JsonName": "has_issues",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "HasPackages",
+          "JsonName": "has_packages",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "HasProjects",
+          "JsonName": "has_projects",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "HasPullRequests",
+          "JsonName": "has_pull_requests",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "HasReleases",
+          "JsonName": "has_releases",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "HasWiki",
+          "JsonName": "has_wiki",
+          "Description": "is the wiki enabled",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "HasWikiContents",
+          "JsonName": "has_wiki_contents",
+          "Description": "have wiki pages ever been created",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "HtmlUrl",
+          "JsonName": "html_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "IgnoreWhitespaceConflicts",
+          "JsonName": "ignore_whitespace_conflicts",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Internal",
+          "JsonName": "internal",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "InternalTracker",
+          "JsonName": "internal_tracker",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "InternalTracker"
+          }
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "LanguagesUrl",
+          "JsonName": "languages_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Link",
+          "JsonName": "link",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Mirror",
+          "JsonName": "mirror",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "MirrorInterval",
+          "JsonName": "mirror_interval",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "MirrorUpdated",
+          "JsonName": "mirror_updated",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ObjectFormatName",
+          "JsonName": "object_format_name",
+          "Description": "ObjectFormatName of the underlying git repository",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "OpenIssuesCount",
+          "JsonName": "open_issues_count",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "OpenPrCounter",
+          "JsonName": "open_pr_counter",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "OriginalUrl",
+          "JsonName": "original_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Owner",
+          "JsonName": "owner",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "User"
+          }
+        },
+        {
+          "Name": "Parent",
+          "JsonName": "parent",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "Repository"
+          }
+        },
+        {
+          "Name": "Permissions",
+          "JsonName": "permissions",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "Permission"
+          }
+        },
+        {
+          "Name": "Private",
+          "JsonName": "private",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ReleaseCounter",
+          "JsonName": "release_counter",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "RepoTransfer",
+          "JsonName": "repo_transfer",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "RepoTransfer"
+          }
+        },
+        {
+          "Name": "Size",
+          "JsonName": "size",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "SshUrl",
+          "JsonName": "ssh_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "StarsCount",
+          "JsonName": "stars_count",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Template",
+          "JsonName": "template",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Topics",
+          "JsonName": "topics",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "UpdatedAt",
+          "JsonName": "updated_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "WatchersCount",
+          "JsonName": "watchers_count",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Website",
+          "JsonName": "website",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "WikiBranch",
+          "JsonName": "wiki_branch",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "WikiCloneUrl",
+          "JsonName": "wiki_clone_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "WikiSshUrl",
+          "JsonName": "wiki_ssh_url",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "RepositoryMeta",
+      "SchemaName": "RepositoryMeta",
+      "Description": "RepositoryMeta basic repository information",
+      "Fields": [
+        {
+          "Name": "FullName",
+          "JsonName": "full_name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Owner",
+          "JsonName": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Secret",
+      "SchemaName": "Secret",
+      "Description": "Secret represents a secret",
+      "Fields": [
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Description": "the secret's name",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Team",
+      "SchemaName": "Team",
+      "Description": "Team represents a team in an organization",
+      "Fields": [
+        {
+          "Name": "CanCreateOrgRepo",
+          "JsonName": "can_create_org_repo",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "IncludesAllRepositories",
+          "JsonName": "includes_all_repositories",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Organization",
+          "JsonName": "organization",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "Organization"
+          }
+        },
+        {
+          "Name": "Permission",
+          "JsonName": "permission",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Units",
+          "JsonName": "units",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "UnitsMap",
+          "JsonName": "units_map",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "TrackedTime",
+      "SchemaName": "TrackedTime",
+      "Description": "TrackedTime worked time for an issue / pr",
+      "Fields": [
+        {
+          "Name": "Created",
+          "JsonName": "created",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Issue",
+          "JsonName": "issue",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "Issue"
+          }
+        },
+        {
+          "Name": "IssueId",
+          "JsonName": "issue_id",
+          "Description": "deprecated (only for backwards compatibility)",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Time",
+          "JsonName": "time",
+          "Description": "Time in seconds",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "UserId",
+          "JsonName": "user_id",
+          "Description": "deprecated (only for backwards compatibility)",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "UserName",
+          "JsonName": "user_name",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "UpdateUserAvatarOption",
+      "SchemaName": "UpdateUserAvatarOption",
+      "Description": "UpdateUserAvatarUserOption options when updating the user avatar",
+      "Fields": [
+        {
+          "Name": "Image",
+          "JsonName": "image",
+          "Description": "image must be base64 encoded",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "UpdateVariableOption",
+      "SchemaName": "UpdateVariableOption",
+      "Fields": [
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Description": "New name for the variable. If the field is empty, the variable name won't be updated. Forgejo will convert it to\nuppercase.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Value",
+          "JsonName": "value",
+          "Description": "Value of the variable to update. Special characters will be retained. Line endings will be normalized to LF to\nmatch the behaviour of browsers. Encode the data with Base64 if line endings should be retained.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "User",
+      "SchemaName": "User",
+      "Description": "User represents a user",
+      "Fields": [
+        {
+          "Name": "Active",
+          "JsonName": "active",
+          "Description": "Is user active",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "AvatarUrl",
+          "JsonName": "avatar_url",
+          "Description": "URL to the user's avatar",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Created",
+          "JsonName": "created",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Description": "the user's description",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Email",
+          "JsonName": "email",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "FollowersCount",
+          "JsonName": "followers_count",
+          "Description": "user counts",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "FollowingCount",
+          "JsonName": "following_count",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "FullName",
+          "JsonName": "full_name",
+          "Description": "the user's full name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "HtmlUrl",
+          "JsonName": "html_url",
+          "Description": "URL to the user's profile page",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Description": "the user's id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "IsAdmin",
+          "JsonName": "is_admin",
+          "Description": "Is the user an administrator",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Language",
+          "JsonName": "language",
+          "Description": "User locale",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "LastLogin",
+          "JsonName": "last_login",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Location",
+          "JsonName": "location",
+          "Description": "the user's location",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Login",
+          "JsonName": "login",
+          "Description": "the user's username",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "LoginName",
+          "JsonName": "login_name",
+          "Description": "the user's authentication sign-in name.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ProhibitLogin",
+          "JsonName": "prohibit_login",
+          "Description": "Is user login prohibited",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Pronouns",
+          "JsonName": "pronouns",
+          "Description": "the user's pronouns",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Restricted",
+          "JsonName": "restricted",
+          "Description": "Is user restricted",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "SourceId",
+          "JsonName": "source_id",
+          "Description": "The ID of the user's Authentication Source",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "StarredReposCount",
+          "JsonName": "starred_repos_count",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Visibility",
+          "JsonName": "visibility",
+          "Description": "User visibility level option: public, limited, private",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Website",
+          "JsonName": "website",
+          "Description": "the user's website",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "WatchInfo",
+      "SchemaName": "WatchInfo",
+      "Description": "WatchInfo represents an API watch status of one repository",
+      "Fields": [
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Ignored",
+          "JsonName": "ignored",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Reason",
+          "JsonName": "reason",
+          "Type": {
+            "Type": "Any"
+          }
+        },
+        {
+          "Name": "RepositoryUrl",
+          "JsonName": "repository_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Subscribed",
+          "JsonName": "subscribed",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    }
+  ]
+}

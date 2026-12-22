@@ -1,0 +1,426 @@
+{
+  "Name": "Package",
+  "Tag": "package",
+  "Operations": [
+    {
+      "Name": "DeletePackage",
+      "OperationId": "deletePackage",
+      "Method": "DELETE",
+      "Path": "/api/v1/packages/{owner}/{type}/{name}/{version}",
+      "Description": "Delete a package",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "type",
+          "Argument": "typeParam",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "name",
+          "Argument": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "version",
+          "Argument": "version",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "GetPackage",
+      "OperationId": "getPackage",
+      "Method": "GET",
+      "Path": "/api/v1/packages/{owner}/{type}/{name}/{version}",
+      "Description": "Gets a package",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "type",
+          "Argument": "typeParam",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "name",
+          "Argument": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "version",
+          "Argument": "version",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Package"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "LinkPackage",
+      "OperationId": "linkPackage",
+      "Method": "POST",
+      "Path": "/api/v1/packages/{owner}/{type}/{name}/-/link/{repo_name}",
+      "Description": "Link a package to a repository",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "type",
+          "Argument": "typeParam",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "name",
+          "Argument": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo_name",
+          "Argument": "repoName",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "ListPackageFiles",
+      "OperationId": "listPackageFiles",
+      "Method": "GET",
+      "Path": "/api/v1/packages/{owner}/{type}/{name}/{version}/files",
+      "Description": "Gets all files of a package",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "type",
+          "Argument": "typeParam",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "name",
+          "Argument": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "version",
+          "Argument": "version",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "PackageFile"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "ListPackages",
+      "OperationId": "listPackages",
+      "Method": "GET",
+      "Path": "/api/v1/packages/{owner}",
+      "Description": "Gets all packages of an owner",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "type",
+          "Field": "Type",
+          "In": "Query",
+          "Description": "package type filter",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "q",
+          "Field": "Q",
+          "In": "Query",
+          "Description": "name filter",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Package"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Package"
+        }
+      }
+    },
+    {
+      "Name": "UnlinkPackage",
+      "OperationId": "unlinkPackage",
+      "Method": "POST",
+      "Path": "/api/v1/packages/{owner}/{type}/{name}/-/unlink",
+      "Description": "Unlink a package from a repository",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "type",
+          "Argument": "typeParam",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "name",
+          "Argument": "name",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "Package",
+      "SchemaName": "Package",
+      "Description": "Package represents a package",
+      "Fields": [
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Creator",
+          "JsonName": "creator",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "User"
+          }
+        },
+        {
+          "Name": "HtmlUrl",
+          "JsonName": "html_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Owner",
+          "JsonName": "owner",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "User"
+          }
+        },
+        {
+          "Name": "Repository",
+          "JsonName": "repository",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "Repository"
+          }
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Version",
+          "JsonName": "version",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "PackageFile",
+      "SchemaName": "PackageFile",
+      "Description": "PackageFile represents a package file",
+      "Fields": [
+        {
+          "Name": "Size",
+          "JsonName": "Size",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Md5",
+          "JsonName": "md5",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Sha1",
+          "JsonName": "sha1",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Sha256",
+          "JsonName": "sha256",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Sha512",
+          "JsonName": "sha512",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,576 @@
+{
+  "Name": "Notification",
+  "Tag": "notification",
+  "Operations": [
+    {
+      "Name": "NotifyGetList",
+      "OperationId": "notifyGetList",
+      "Method": "GET",
+      "Path": "/api/v1/notifications",
+      "Description": "List users's notification threads",
+      "Options": [
+        {
+          "Name": "all",
+          "Field": "All",
+          "In": "Query",
+          "Description": "If true, show notifications marked as read. Default value is false",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "status-types",
+          "Field": "StatusTypes",
+          "In": "Query",
+          "Description": "Show notifications with the provided status types. Options are: unread, read and/or pinned. Defaults to unread & pinned.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "subject-type",
+          "Field": "SubjectType",
+          "In": "Query",
+          "Description": "filter notifications by subject type",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "since",
+          "Field": "Since",
+          "In": "Query",
+          "Description": "Only show notifications updated after the given time. This is a timestamp in RFC 3339 format",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "before",
+          "Field": "Before",
+          "In": "Query",
+          "Description": "Only show notifications updated before the given time. This is a timestamp in RFC 3339 format",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "NotificationThread"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "NotificationThread"
+        }
+      }
+    },
+    {
+      "Name": "NotifyGetRepoList",
+      "OperationId": "notifyGetRepoList",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/notifications",
+      "Description": "List users's notification threads on a specific repo",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "all",
+          "Field": "All",
+          "In": "Query",
+          "Description": "If true, show notifications marked as read. Default value is false",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "status-types",
+          "Field": "StatusTypes",
+          "In": "Query",
+          "Description": "Show notifications with the provided status types. Options are: unread, read and/or pinned. Defaults to unread & pinned",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "subject-type",
+          "Field": "SubjectType",
+          "In": "Query",
+          "Description": "filter notifications by subject type",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "since",
+          "Field": "Since",
+          "In": "Query",
+          "Description": "Only show notifications updated after the given time. This is a timestamp in RFC 3339 format",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "before",
+          "Field": "Before",
+          "In": "Query",
+          "Description": "Only show notifications updated before the given time. This is a timestamp in RFC 3339 format",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "NotificationThread"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "NotificationThread"
+        }
+      }
+    },
+    {
+      "Name": "NotifyGetThread",
+      "OperationId": "notifyGetThread",
+      "Method": "GET",
+      "Path": "/api/v1/notifications/threads/{id}",
+      "Description": "Get notification thread by ID",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "NotificationThread"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "NotifyNewAvailable",
+      "OperationId": "notifyNewAvailable",
+      "Method": "GET",
+      "Path": "/api/v1/notifications/new",
+      "Description": "Check if unread notifications exist",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "NotificationCount"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "NotifyReadList",
+      "OperationId": "notifyReadList",
+      "Method": "PUT",
+      "Path": "/api/v1/notifications",
+      "Description": "Mark notification threads as read, pinned or unread",
+      "Options": [
+        {
+          "Name": "last_read_at",
+          "Field": "LastReadAt",
+          "In": "Query",
+          "Description": "Describes the last point that notifications were checked. Anything updated since this time will not be updated.",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "all",
+          "Field": "All",
+          "In": "Query",
+          "Description": "If true, mark all notifications on this repo. Default value is false",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "status-types",
+          "Field": "StatusTypes",
+          "In": "Query",
+          "Description": "Mark notifications with the provided status types. Options are: unread, read and/or pinned. Defaults to unread.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "to-status",
+          "Field": "ToStatus",
+          "In": "Query",
+          "Description": "Status to mark notifications as, Defaults to read.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "NotificationThread"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        205
+      ]
+    },
+    {
+      "Name": "NotifyReadRepoList",
+      "OperationId": "notifyReadRepoList",
+      "Method": "PUT",
+      "Path": "/api/v1/repos/{owner}/{repo}/notifications",
+      "Description": "Mark notification threads as read, pinned or unread on a specific repo",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "all",
+          "Field": "All",
+          "In": "Query",
+          "Description": "If true, mark all notifications on this repo. Default value is false",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "status-types",
+          "Field": "StatusTypes",
+          "In": "Query",
+          "Description": "Mark notifications with the provided status types. Options are: unread, read and/or pinned. Defaults to unread.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "to-status",
+          "Field": "ToStatus",
+          "In": "Query",
+          "Description": "Status to mark notifications as. Defaults to read.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "last_read_at",
+          "Field": "LastReadAt",
+          "In": "Query",
+          "Description": "Describes the last point that notifications were checked. Anything updated since this time will not be updated.",
+          "Type": {
+            "Type": "DateTime"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "NotificationThread"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        205
+      ]
+    },
+    {
+      "Name": "NotifyReadThread",
+      "OperationId": "notifyReadThread",
+      "Method": "PATCH",
+      "Path": "/api/v1/notifications/threads/{id}",
+      "Description": "Mark notification thread as read by ID",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "to-status",
+          "Field": "ToStatus",
+          "In": "Query",
+          "Description": "Status to mark notifications as",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "NotificationThread"
+        }
+      },
+      "ExpectedStatusCodes": [
+        205
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "NotificationCount",
+      "SchemaName": "NotificationCount",
+      "Description": "NotificationCount number of unread notifications",
+      "Fields": [
+        {
+          "Name": "New",
+          "JsonName": "new",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "NotificationSubject",
+      "SchemaName": "NotificationSubject",
+      "Description": "NotificationSubject contains the notification subject (Issue/Pull/Commit)",
+      "Fields": [
+        {
+          "Name": "HtmlUrl",
+          "JsonName": "html_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "LatestCommentHtmlUrl",
+          "JsonName": "latest_comment_html_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "LatestCommentUrl",
+          "JsonName": "latest_comment_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "NotificationThread",
+      "SchemaName": "NotificationThread",
+      "Description": "NotificationThread expose Notification on API",
+      "Fields": [
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Pinned",
+          "JsonName": "pinned",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Repository",
+          "JsonName": "repository",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "Repository"
+          }
+        },
+        {
+          "Name": "Subject",
+          "JsonName": "subject",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "NotificationSubject"
+          }
+        },
+        {
+          "Name": "Unread",
+          "JsonName": "unread",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "UpdatedAt",
+          "JsonName": "updated_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Url",
+          "JsonName": "url",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    }
+  ]
+}

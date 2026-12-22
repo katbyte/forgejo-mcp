@@ -1,0 +1,3026 @@
+{
+  "Name": "Organization",
+  "Tag": "organization",
+  "Operations": [
+    {
+      "Name": "CreateOrgRepo",
+      "OperationId": "createOrgRepo",
+      "Method": "POST",
+      "Path": "/api/v1/orgs/{org}/repos",
+      "Description": "Create a repository in an organization",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CreateRepoOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Repository"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "CreateOrgRepoDeprecated",
+      "OperationId": "createOrgRepoDeprecated",
+      "Method": "POST",
+      "Path": "/api/v1/org/{org}/repos",
+      "Description": "Create a repository in an organization",
+      "Deprecated": true,
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CreateRepoOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Repository"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "CreateOrgVariable",
+      "OperationId": "createOrgVariable",
+      "Method": "POST",
+      "Path": "/api/v1/orgs/{org}/actions/variables/{variablename}",
+      "Description": "Create a new variable in organization",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "variablename",
+          "Argument": "variablename",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CreateVariableOption"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201,
+        204
+      ]
+    },
+    {
+      "Name": "DeleteOrgRunner",
+      "OperationId": "deleteOrgRunner",
+      "Method": "DELETE",
+      "Path": "/api/v1/orgs/{org}/actions/runners/{runner_id}",
+      "Description": "Delete a particular runner that belongs to the organization",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "runner_id",
+          "Argument": "runnerId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "DeleteOrgSecret",
+      "OperationId": "deleteOrgSecret",
+      "Method": "DELETE",
+      "Path": "/api/v1/orgs/{org}/actions/secrets/{secretname}",
+      "Description": "Delete a secret in an organization",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "secretname",
+          "Argument": "secretname",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "DeleteOrgVariable",
+      "OperationId": "deleteOrgVariable",
+      "Method": "DELETE",
+      "Path": "/api/v1/orgs/{org}/actions/variables/{variablename}",
+      "Description": "Delete organization's variable by name",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "variablename",
+          "Argument": "variablename",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "GetOrgRunner",
+      "OperationId": "getOrgRunner",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/actions/runners/{runner_id}",
+      "Description": "Get a particular runner that belongs to the organization",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "runner_id",
+          "Argument": "runnerId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ActionRunner"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetOrgRunners",
+      "OperationId": "getOrgRunners",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/actions/runners",
+      "Description": "Get the organization's runners",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "visible",
+          "Field": "Visible",
+          "In": "Query",
+          "Description": "whether to include all visible runners (true) or only those that are directly owned by the organization (false)",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "ActionRunner"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "ActionRunner"
+        }
+      }
+    },
+    {
+      "Name": "GetOrgVariable",
+      "OperationId": "getOrgVariable",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/actions/variables/{variablename}",
+      "Description": "Get organization's variable by name",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "variablename",
+          "Argument": "variablename",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ActionVariable"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetOrgVariablesList",
+      "OperationId": "getOrgVariablesList",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/actions/variables",
+      "Description": "List variables of an organization",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "ActionVariable"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "ActionVariable"
+        }
+      }
+    },
+    {
+      "Name": "OrgAddTeamMember",
+      "OperationId": "orgAddTeamMember",
+      "Method": "PUT",
+      "Path": "/api/v1/teams/{id}/members/{username}",
+      "Description": "Add a team member",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "OrgAddTeamRepository",
+      "OperationId": "orgAddTeamRepository",
+      "Method": "PUT",
+      "Path": "/api/v1/teams/{id}/repos/{org}/{repo}",
+      "Description": "Add a repository to a team",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "OrgBlockUser",
+      "OperationId": "orgBlockUser",
+      "Method": "PUT",
+      "Path": "/api/v1/orgs/{org}/block/{username}",
+      "Description": "Blocks a user from the organization",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "OrgCheckQuota",
+      "OperationId": "orgCheckQuota",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/quota/check",
+      "Description": "Check if the organization is over quota for a given subject",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "subject",
+          "Field": "Subject",
+          "In": "Query",
+          "Description": "subject of the quota",
+          "Required": true,
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Boolean"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "OrgConcealMember",
+      "OperationId": "orgConcealMember",
+      "Method": "DELETE",
+      "Path": "/api/v1/orgs/{org}/public_members/{username}",
+      "Description": "Conceal a user's membership",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "OrgCreate",
+      "OperationId": "orgCreate",
+      "Method": "POST",
+      "Path": "/api/v1/orgs",
+      "Description": "Create an organization",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CreateOrgOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Organization"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "OrgCreateHook",
+      "OperationId": "orgCreateHook",
+      "Method": "POST",
+      "Path": "/api/v1/orgs/{org}/hooks",
+      "Description": "Create a hook",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CreateHookOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Hook"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "OrgCreateLabel",
+      "OperationId": "orgCreateLabel",
+      "Method": "POST",
+      "Path": "/api/v1/orgs/{org}/labels",
+      "Description": "Create a label for an organization",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CreateLabelOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Label"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "OrgCreateTeam",
+      "OperationId": "orgCreateTeam",
+      "Method": "POST",
+      "Path": "/api/v1/orgs/{org}/teams",
+      "Description": "Create a team",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CreateTeamOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Team"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "OrgDelete",
+      "OperationId": "orgDelete",
+      "Method": "DELETE",
+      "Path": "/api/v1/orgs/{org}",
+      "Description": "Delete an organization",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "OrgDeleteAvatar",
+      "OperationId": "orgDeleteAvatar",
+      "Method": "DELETE",
+      "Path": "/api/v1/orgs/{org}/avatar",
+      "Description": "Delete an organization's avatar. It will be replaced by a default one",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "OrgDeleteHook",
+      "OperationId": "orgDeleteHook",
+      "Method": "DELETE",
+      "Path": "/api/v1/orgs/{org}/hooks/{id}",
+      "Description": "Delete a hook",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "OrgDeleteLabel",
+      "OperationId": "orgDeleteLabel",
+      "Method": "DELETE",
+      "Path": "/api/v1/orgs/{org}/labels/{id}",
+      "Description": "Delete a label",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "OrgDeleteMember",
+      "OperationId": "orgDeleteMember",
+      "Method": "DELETE",
+      "Path": "/api/v1/orgs/{org}/members/{username}",
+      "Description": "Remove a member from an organization",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "OrgDeleteTeam",
+      "OperationId": "orgDeleteTeam",
+      "Method": "DELETE",
+      "Path": "/api/v1/teams/{id}",
+      "Description": "Delete a team",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "OrgEdit",
+      "OperationId": "orgEdit",
+      "Method": "PATCH",
+      "Path": "/api/v1/orgs/{org}",
+      "Description": "Edit an organization",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EditOrgOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Organization"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "OrgEditHook",
+      "OperationId": "orgEditHook",
+      "Method": "PATCH",
+      "Path": "/api/v1/orgs/{org}/hooks/{id}",
+      "Description": "Update a hook",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EditHookOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Hook"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "OrgEditLabel",
+      "OperationId": "orgEditLabel",
+      "Method": "PATCH",
+      "Path": "/api/v1/orgs/{org}/labels/{id}",
+      "Description": "Update a label",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EditLabelOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Label"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "OrgEditTeam",
+      "OperationId": "orgEditTeam",
+      "Method": "PATCH",
+      "Path": "/api/v1/teams/{id}",
+      "Description": "Edit a team",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EditTeamOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Team"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "OrgGet",
+      "OperationId": "orgGet",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}",
+      "Description": "Get an organization",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Organization"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "OrgGetAll",
+      "OperationId": "orgGetAll",
+      "Method": "GET",
+      "Path": "/api/v1/orgs",
+      "Description": "List all organizations",
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Organization"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Organization"
+        }
+      }
+    },
+    {
+      "Name": "OrgGetHook",
+      "OperationId": "orgGetHook",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/hooks/{id}",
+      "Description": "Get a hook",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Hook"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "OrgGetLabel",
+      "OperationId": "orgGetLabel",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/labels/{id}",
+      "Description": "Get a single label",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Label"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "OrgGetQuota",
+      "OperationId": "orgGetQuota",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/quota",
+      "Description": "Get quota information for an organization",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "QuotaInfo"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "OrgGetRunnerRegistrationToken",
+      "OperationId": "orgGetRunnerRegistrationToken",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/actions/runners/registration-token",
+      "Description": "Get the organization's runner registration token",
+      "Deprecated": true,
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "RegistrationToken"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "OrgGetTeam",
+      "OperationId": "orgGetTeam",
+      "Method": "GET",
+      "Path": "/api/v1/teams/{id}",
+      "Description": "Get a team",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Team"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "OrgGetUserPermissions",
+      "OperationId": "orgGetUserPermissions",
+      "Method": "GET",
+      "Path": "/api/v1/users/{username}/orgs/{org}/permissions",
+      "Description": "Get user permissions in organization",
+      "PathParameters": [
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "OrganizationPermissions"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "OrgIsMember",
+      "OperationId": "orgIsMember",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/members/{username}",
+      "Description": "Check if a user is a member of an organization",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204,
+        303
+      ]
+    },
+    {
+      "Name": "OrgIsPublicMember",
+      "OperationId": "orgIsPublicMember",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/public_members/{username}",
+      "Description": "Check if a user is a public member of an organization",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "OrgListActionsSecrets",
+      "OperationId": "orgListActionsSecrets",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/actions/secrets",
+      "Description": "List actions secrets of an organization",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Secret"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Secret"
+        }
+      }
+    },
+    {
+      "Name": "OrgListActivityFeeds",
+      "OperationId": "orgListActivityFeeds",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/activities/feeds",
+      "Description": "List an organization's activity feeds",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "date",
+          "Field": "Date",
+          "In": "Query",
+          "Description": "the date of the activities to be found",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Activity"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Activity"
+        }
+      }
+    },
+    {
+      "Name": "OrgListBlockedUsers",
+      "OperationId": "orgListBlockedUsers",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/list_blocked",
+      "Description": "List the organization's blocked users",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "BlockedUser"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "BlockedUser"
+        }
+      }
+    },
+    {
+      "Name": "OrgListCurrentUserOrgs",
+      "OperationId": "orgListCurrentUserOrgs",
+      "Method": "GET",
+      "Path": "/api/v1/user/orgs",
+      "Description": "List the current user's organizations",
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Organization"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Organization"
+        }
+      }
+    },
+    {
+      "Name": "OrgListHooks",
+      "OperationId": "orgListHooks",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/hooks",
+      "Description": "List an organization's webhooks",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Hook"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Hook"
+        }
+      }
+    },
+    {
+      "Name": "OrgListLabels",
+      "OperationId": "orgListLabels",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/labels",
+      "Description": "List an organization's labels",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "sort",
+          "Field": "Sort",
+          "In": "Query",
+          "Description": "Specifies the sorting method: mostissues, leastissues, or reversealphabetically.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Label"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Label"
+        }
+      }
+    },
+    {
+      "Name": "OrgListMembers",
+      "OperationId": "orgListMembers",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/members",
+      "Description": "List an organization's members",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "User"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "User"
+        }
+      }
+    },
+    {
+      "Name": "OrgListPublicMembers",
+      "OperationId": "orgListPublicMembers",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/public_members",
+      "Description": "List an organization's public members",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "User"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "User"
+        }
+      }
+    },
+    {
+      "Name": "OrgListQuotaArtifacts",
+      "OperationId": "orgListQuotaArtifacts",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/quota/artifacts",
+      "Description": "List the artifacts affecting the organization's quota",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "QuotaUsedArtifact"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "QuotaUsedArtifact"
+        }
+      }
+    },
+    {
+      "Name": "OrgListQuotaAttachments",
+      "OperationId": "orgListQuotaAttachments",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/quota/attachments",
+      "Description": "List the attachments affecting the organization's quota",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "QuotaUsedAttachment"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "QuotaUsedAttachment"
+        }
+      }
+    },
+    {
+      "Name": "OrgListQuotaPackages",
+      "OperationId": "orgListQuotaPackages",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/quota/packages",
+      "Description": "List the packages affecting the organization's quota",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "QuotaUsedPackage"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "QuotaUsedPackage"
+        }
+      }
+    },
+    {
+      "Name": "OrgListRepos",
+      "OperationId": "orgListRepos",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/repos",
+      "Description": "List an organization's repos",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Repository"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Repository"
+        }
+      }
+    },
+    {
+      "Name": "OrgListTeamActivityFeeds",
+      "OperationId": "orgListTeamActivityFeeds",
+      "Method": "GET",
+      "Path": "/api/v1/teams/{id}/activities/feeds",
+      "Description": "List a team's activity feeds",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "date",
+          "Field": "Date",
+          "In": "Query",
+          "Description": "the date of the activities to be found",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Activity"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Activity"
+        }
+      }
+    },
+    {
+      "Name": "OrgListTeamMember",
+      "OperationId": "orgListTeamMember",
+      "Method": "GET",
+      "Path": "/api/v1/teams/{id}/members/{username}",
+      "Description": "List a particular member of team",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "User"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "OrgListTeamMembers",
+      "OperationId": "orgListTeamMembers",
+      "Method": "GET",
+      "Path": "/api/v1/teams/{id}/members",
+      "Description": "List a team's members",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "User"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "User"
+        }
+      }
+    },
+    {
+      "Name": "OrgListTeamRepo",
+      "OperationId": "orgListTeamRepo",
+      "Method": "GET",
+      "Path": "/api/v1/teams/{id}/repos/{org}/{repo}",
+      "Description": "List a particular repo of team",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Repository"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "OrgListTeamRepos",
+      "OperationId": "orgListTeamRepos",
+      "Method": "GET",
+      "Path": "/api/v1/teams/{id}/repos",
+      "Description": "List a team's repos",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Repository"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Repository"
+        }
+      }
+    },
+    {
+      "Name": "OrgListTeams",
+      "OperationId": "orgListTeams",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/teams",
+      "Description": "List an organization's teams",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Team"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Team"
+        }
+      }
+    },
+    {
+      "Name": "OrgListUserOrgs",
+      "OperationId": "orgListUserOrgs",
+      "Method": "GET",
+      "Path": "/api/v1/users/{username}/orgs",
+      "Description": "List a user's organizations",
+      "PathParameters": [
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Organization"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Organization"
+        }
+      }
+    },
+    {
+      "Name": "OrgPublicizeMember",
+      "OperationId": "orgPublicizeMember",
+      "Method": "PUT",
+      "Path": "/api/v1/orgs/{org}/public_members/{username}",
+      "Description": "Publicize a user's membership",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "OrgRemoveTeamMember",
+      "OperationId": "orgRemoveTeamMember",
+      "Method": "DELETE",
+      "Path": "/api/v1/teams/{id}/members/{username}",
+      "Description": "Remove a team member",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "OrgRemoveTeamRepository",
+      "OperationId": "orgRemoveTeamRepository",
+      "Method": "DELETE",
+      "Path": "/api/v1/teams/{id}/repos/{org}/{repo}",
+      "Description": "Remove a repository from a team",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "OrgSearchRunJobs",
+      "OperationId": "orgSearchRunJobs",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/actions/runners/jobs",
+      "Description": "Search for organization's action jobs according filter conditions",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "labels",
+          "Field": "Labels",
+          "In": "Query",
+          "Description": "a comma separated list of run job labels to search for",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "ActionRunJob"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "OrgUnblockUser",
+      "OperationId": "orgUnblockUser",
+      "Method": "PUT",
+      "Path": "/api/v1/orgs/{org}/unblock/{username}",
+      "Description": "Unblock a user from the organization",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "OrgUpdateAvatar",
+      "OperationId": "orgUpdateAvatar",
+      "Method": "POST",
+      "Path": "/api/v1/orgs/{org}/avatar",
+      "Description": "Update an organization's avatar",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "UpdateUserAvatarOption"
+        }
+      },
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "RegisterOrgRunner",
+      "OperationId": "registerOrgRunner",
+      "Method": "POST",
+      "Path": "/api/v1/orgs/{org}/actions/runners",
+      "Description": "Register a new organization-level runner",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "RegisterRunnerOptions"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "RegisterRunnerResponse"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "RenameOrg",
+      "OperationId": "renameOrg",
+      "Method": "POST",
+      "Path": "/api/v1/orgs/{org}/rename",
+      "Description": "Rename an organization",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "RenameOrgOption"
+        }
+      },
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "TeamSearch",
+      "OperationId": "teamSearch",
+      "Method": "GET",
+      "Path": "/api/v1/orgs/{org}/teams/search",
+      "Description": "Search for teams within an organization",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "q",
+          "Field": "Q",
+          "In": "Query",
+          "Description": "keywords to search",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "include_desc",
+          "Field": "IncludeDesc",
+          "In": "Query",
+          "Description": "include search within team description (defaults to true)",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "TeamSearchAnswer"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "Data",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Team"
+        }
+      }
+    },
+    {
+      "Name": "UpdateOrgSecret",
+      "OperationId": "updateOrgSecret",
+      "Method": "PUT",
+      "Path": "/api/v1/orgs/{org}/actions/secrets/{secretname}",
+      "Description": "Create or Update a secret value in an organization",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "secretname",
+          "Argument": "secretname",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CreateOrUpdateSecretOption"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201,
+        204
+      ]
+    },
+    {
+      "Name": "UpdateOrgVariable",
+      "OperationId": "updateOrgVariable",
+      "Method": "PUT",
+      "Path": "/api/v1/orgs/{org}/actions/variables/{variablename}",
+      "Description": "Update variable in organization",
+      "PathParameters": [
+        {
+          "Name": "org",
+          "Argument": "org",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "variablename",
+          "Argument": "variablename",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "UpdateVariableOption"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201,
+        204
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "CreateTeamOption",
+      "SchemaName": "CreateTeamOption",
+      "Description": "CreateTeamOption options for creating a team",
+      "Fields": [
+        {
+          "Name": "CanCreateOrgRepo",
+          "JsonName": "can_create_org_repo",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "IncludesAllRepositories",
+          "JsonName": "includes_all_repositories",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Permission",
+          "JsonName": "permission",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Units",
+          "JsonName": "units",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "UnitsMap",
+          "JsonName": "units_map",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "EditOrgOption",
+      "SchemaName": "EditOrgOption",
+      "Description": "EditOrgOption options for editing an organization",
+      "Fields": [
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Email",
+          "JsonName": "email",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "FullName",
+          "JsonName": "full_name",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Location",
+          "JsonName": "location",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "RepoAdminChangeTeamAccess",
+          "JsonName": "repo_admin_change_team_access",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Visibility",
+          "JsonName": "visibility",
+          "Description": "possible values are `public`, `limited` or `private`",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Website",
+          "JsonName": "website",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "EditTeamOption",
+      "SchemaName": "EditTeamOption",
+      "Description": "EditTeamOption options for editing a team",
+      "Fields": [
+        {
+          "Name": "CanCreateOrgRepo",
+          "JsonName": "can_create_org_repo",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "IncludesAllRepositories",
+          "JsonName": "includes_all_repositories",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Permission",
+          "JsonName": "permission",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Units",
+          "JsonName": "units",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "UnitsMap",
+          "JsonName": "units_map",
+          "Type": {
+            "Type": "Dictionary",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "OrganizationPermissions",
+      "SchemaName": "OrganizationPermissions",
+      "Description": "OrganizationPermissions list different users permissions on an organization",
+      "Fields": [
+        {
+          "Name": "CanCreateRepository",
+          "JsonName": "can_create_repository",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "CanRead",
+          "JsonName": "can_read",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "CanWrite",
+          "JsonName": "can_write",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "IsAdmin",
+          "JsonName": "is_admin",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "IsOwner",
+          "JsonName": "is_owner",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "RenameOrgOption",
+      "SchemaName": "RenameOrgOption",
+      "Description": "RenameOrgOption options when renaming an organization",
+      "Fields": [
+        {
+          "Name": "NewName",
+          "JsonName": "new_name",
+          "Description": "New username for this org. This name cannot be in use yet by any other user.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "TeamSearchAnswer",
+      "Fields": [
+        {
+          "Name": "Data",
+          "JsonName": "data",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "Team"
+            }
+          }
+        },
+        {
+          "Name": "Ok",
+          "JsonName": "ok",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    }
+  ]
+}

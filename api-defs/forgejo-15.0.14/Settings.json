@@ -1,0 +1,236 @@
+{
+  "Name": "Settings",
+  "Tag": "settings",
+  "Operations": [
+    {
+      "Name": "GetGeneralAPISettings",
+      "OperationId": "getGeneralAPISettings",
+      "Method": "GET",
+      "Path": "/api/v1/settings/api",
+      "Description": "Get instance's global settings for api",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GeneralAPISettings"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetGeneralAttachmentSettings",
+      "OperationId": "getGeneralAttachmentSettings",
+      "Method": "GET",
+      "Path": "/api/v1/settings/attachment",
+      "Description": "Get instance's global settings for Attachment",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GeneralAttachmentSettings"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetGeneralRepositorySettings",
+      "OperationId": "getGeneralRepositorySettings",
+      "Method": "GET",
+      "Path": "/api/v1/settings/repository",
+      "Description": "Get instance's global settings for repositories",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GeneralRepoSettings"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetGeneralUISettings",
+      "OperationId": "getGeneralUISettings",
+      "Method": "GET",
+      "Path": "/api/v1/settings/ui",
+      "Description": "Get instance's global settings for ui",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "GeneralUISettings"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "GeneralAPISettings",
+      "SchemaName": "GeneralAPISettings",
+      "Description": "GeneralAPISettings contains global api settings exposed by it",
+      "Fields": [
+        {
+          "Name": "DefaultGitTreesPerPage",
+          "JsonName": "default_git_trees_per_page",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "DefaultMaxBlobSize",
+          "JsonName": "default_max_blob_size",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "DefaultPagingNum",
+          "JsonName": "default_paging_num",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "MaxResponseItems",
+          "JsonName": "max_response_items",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GeneralAttachmentSettings",
+      "SchemaName": "GeneralAttachmentSettings",
+      "Description": "GeneralAttachmentSettings contains global Attachment settings exposed by API",
+      "Fields": [
+        {
+          "Name": "AllowedTypes",
+          "JsonName": "allowed_types",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Enabled",
+          "JsonName": "enabled",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "MaxFiles",
+          "JsonName": "max_files",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "MaxSize",
+          "JsonName": "max_size",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GeneralRepoSettings",
+      "SchemaName": "GeneralRepoSettings",
+      "Description": "GeneralRepoSettings contains global repository settings exposed by API",
+      "Fields": [
+        {
+          "Name": "ForksDisabled",
+          "JsonName": "forks_disabled",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "HttpGitDisabled",
+          "JsonName": "http_git_disabled",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "LfsDisabled",
+          "JsonName": "lfs_disabled",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "MigrationsDisabled",
+          "JsonName": "migrations_disabled",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "MirrorsDisabled",
+          "JsonName": "mirrors_disabled",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "StarsDisabled",
+          "JsonName": "stars_disabled",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "TimeTrackingDisabled",
+          "JsonName": "time_tracking_disabled",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "GeneralUISettings",
+      "SchemaName": "GeneralUISettings",
+      "Description": "GeneralUISettings contains global ui settings exposed by API",
+      "Fields": [
+        {
+          "Name": "AllowedReactions",
+          "JsonName": "allowed_reactions",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "CustomEmojis",
+          "JsonName": "custom_emojis",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "DefaultTheme",
+          "JsonName": "default_theme",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    }
+  ]
+}

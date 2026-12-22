@@ -1,0 +1,4242 @@
+{
+  "Name": "Issue",
+  "Tag": "issue",
+  "Operations": [
+    {
+      "Name": "IssueAddLabel",
+      "OperationId": "issueAddLabel",
+      "Method": "POST",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/labels",
+      "Description": "Add a label to an issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "IssueLabelsOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Label"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "IssueAddSubscription",
+      "OperationId": "issueAddSubscription",
+      "Method": "PUT",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/subscriptions/{user}",
+      "Description": "Subscribe user to issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "user",
+          "Argument": "user",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        200,
+        201,
+        304
+      ]
+    },
+    {
+      "Name": "IssueAddTime",
+      "OperationId": "issueAddTime",
+      "Method": "POST",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/times",
+      "Description": "Add tracked time to a issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "AddTimeOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "TrackedTime"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "IssueCheckSubscription",
+      "OperationId": "issueCheckSubscription",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/subscriptions/check",
+      "Description": "Check if user is subscribed to an issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "WatchInfo"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "IssueClearLabels",
+      "OperationId": "issueClearLabels",
+      "Method": "DELETE",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/labels",
+      "Description": "Remove all labels from an issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "DeleteLabelsOption"
+        }
+      },
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "IssueCreateComment",
+      "OperationId": "issueCreateComment",
+      "Method": "POST",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/comments",
+      "Description": "Add a comment to an issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CreateIssueCommentOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Comment"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "IssueCreateIssue",
+      "OperationId": "issueCreateIssue",
+      "Method": "POST",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues",
+      "Description": "Create an issue. If using deadline only the date will be taken into account, and time of day ignored.",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CreateIssueOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Issue"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "IssueCreateIssueAttachment",
+      "OperationId": "issueCreateIssueAttachment",
+      "Method": "POST",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/assets",
+      "Description": "Create an issue attachment",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "name",
+          "Field": "Name",
+          "In": "Query",
+          "Description": "name of the attachment",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "updated_at",
+          "Field": "UpdatedAt",
+          "In": "Query",
+          "Description": "time of the attachment's creation. This is a timestamp in RFC 3339 format",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "attachment",
+          "Field": "Attachment",
+          "In": "Multipart",
+          "Description": "attachment to upload",
+          "Required": true,
+          "Type": {
+            "Type": "FilePart"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Attachment"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "IssueCreateIssueBlocking",
+      "OperationId": "issueCreateIssueBlocking",
+      "Method": "POST",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/blocks",
+      "Description": "Block the issue given in the body by the issue in path",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "IssueMeta"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Issue"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "IssueCreateIssueCommentAttachment",
+      "OperationId": "issueCreateIssueCommentAttachment",
+      "Method": "POST",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/comments/{id}/assets",
+      "Description": "Create a comment attachment",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "name",
+          "Field": "Name",
+          "In": "Query",
+          "Description": "name of the attachment",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "updated_at",
+          "Field": "UpdatedAt",
+          "In": "Query",
+          "Description": "time of the attachment's creation. This is a timestamp in RFC 3339 format",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "attachment",
+          "Field": "Attachment",
+          "In": "Multipart",
+          "Description": "attachment to upload",
+          "Required": true,
+          "Type": {
+            "Type": "FilePart"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Attachment"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "IssueCreateIssueDependencies",
+      "OperationId": "issueCreateIssueDependencies",
+      "Method": "POST",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/dependencies",
+      "Description": "Make the issue in the url depend on the issue in the form.",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "IssueMeta"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Issue"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "IssueCreateLabel",
+      "OperationId": "issueCreateLabel",
+      "Method": "POST",
+      "Path": "/api/v1/repos/{owner}/{repo}/labels",
+      "Description": "Create a label",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CreateLabelOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Label"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "IssueCreateMilestone",
+      "OperationId": "issueCreateMilestone",
+      "Method": "POST",
+      "Path": "/api/v1/repos/{owner}/{repo}/milestones",
+      "Description": "Create a milestone",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CreateMilestoneOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Milestone"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "IssueDelete",
+      "OperationId": "issueDelete",
+      "Method": "DELETE",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}",
+      "Description": "Delete an issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "IssueDeleteComment",
+      "OperationId": "issueDeleteComment",
+      "Method": "DELETE",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/comments/{id}",
+      "Description": "Delete a comment",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "IssueDeleteCommentDeprecated",
+      "OperationId": "issueDeleteCommentDeprecated",
+      "Method": "DELETE",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/comments/{id}",
+      "Description": "Delete a comment",
+      "Deprecated": true,
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "IssueDeleteCommentReaction",
+      "OperationId": "issueDeleteCommentReaction",
+      "Method": "DELETE",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/comments/{id}/reactions",
+      "Description": "Remove a reaction from a comment of an issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EditReactionOption"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "IssueDeleteIssueAttachment",
+      "OperationId": "issueDeleteIssueAttachment",
+      "Method": "DELETE",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/assets/{attachment_id}",
+      "Description": "Delete an issue attachment",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "attachment_id",
+          "Argument": "attachmentId",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "IssueDeleteIssueCommentAttachment",
+      "OperationId": "issueDeleteIssueCommentAttachment",
+      "Method": "DELETE",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/comments/{id}/assets/{attachment_id}",
+      "Description": "Delete a comment attachment",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "attachment_id",
+          "Argument": "attachmentId",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "IssueDeleteIssueReaction",
+      "OperationId": "issueDeleteIssueReaction",
+      "Method": "DELETE",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/reactions",
+      "Description": "Remove a reaction from an issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EditReactionOption"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "IssueDeleteLabel",
+      "OperationId": "issueDeleteLabel",
+      "Method": "DELETE",
+      "Path": "/api/v1/repos/{owner}/{repo}/labels/{id}",
+      "Description": "Delete a label",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "IssueDeleteMilestone",
+      "OperationId": "issueDeleteMilestone",
+      "Method": "DELETE",
+      "Path": "/api/v1/repos/{owner}/{repo}/milestones/{id}",
+      "Description": "Delete a milestone",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "IssueDeleteStopWatch",
+      "OperationId": "issueDeleteStopWatch",
+      "Method": "DELETE",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/stopwatch/delete",
+      "Description": "Delete an issue's existing stopwatch.",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "IssueDeleteSubscription",
+      "OperationId": "issueDeleteSubscription",
+      "Method": "DELETE",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/subscriptions/{user}",
+      "Description": "Unsubscribe user from issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "user",
+          "Argument": "user",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        200,
+        201,
+        304
+      ]
+    },
+    {
+      "Name": "IssueDeleteTime",
+      "OperationId": "issueDeleteTime",
+      "Method": "DELETE",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/times/{id}",
+      "Description": "Delete specific tracked time",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "IssueEditComment",
+      "OperationId": "issueEditComment",
+      "Method": "PATCH",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/comments/{id}",
+      "Description": "Edit a comment",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EditIssueCommentOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Comment"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200,
+        204
+      ]
+    },
+    {
+      "Name": "IssueEditCommentDeprecated",
+      "OperationId": "issueEditCommentDeprecated",
+      "Method": "PATCH",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/comments/{id}",
+      "Description": "Edit a comment",
+      "Deprecated": true,
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EditIssueCommentOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Comment"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200,
+        204
+      ]
+    },
+    {
+      "Name": "IssueEditIssue",
+      "OperationId": "issueEditIssue",
+      "Method": "PATCH",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}",
+      "Description": "Edit an issue. If using deadline only the date will be taken into account, and time of day ignored.",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EditIssueOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Issue"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "IssueEditIssueAttachment",
+      "OperationId": "issueEditIssueAttachment",
+      "Method": "PATCH",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/assets/{attachment_id}",
+      "Description": "Edit an issue attachment",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "attachment_id",
+          "Argument": "attachmentId",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EditAttachmentOptions"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Attachment"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "IssueEditIssueCommentAttachment",
+      "OperationId": "issueEditIssueCommentAttachment",
+      "Method": "PATCH",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/comments/{id}/assets/{attachment_id}",
+      "Description": "Edit a comment attachment",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "attachment_id",
+          "Argument": "attachmentId",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EditAttachmentOptions"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Attachment"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "IssueEditIssueDeadline",
+      "OperationId": "issueEditIssueDeadline",
+      "Method": "POST",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/deadline",
+      "Description": "Set an issue deadline. If set to null, the deadline is deleted. If using deadline only the date will be taken into account, and time of day ignored.",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EditDeadlineOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "IssueDeadline"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "IssueEditLabel",
+      "OperationId": "issueEditLabel",
+      "Method": "PATCH",
+      "Path": "/api/v1/repos/{owner}/{repo}/labels/{id}",
+      "Description": "Update a label",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EditLabelOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Label"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "IssueEditMilestone",
+      "OperationId": "issueEditMilestone",
+      "Method": "PATCH",
+      "Path": "/api/v1/repos/{owner}/{repo}/milestones/{id}",
+      "Description": "Update a milestone",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EditMilestoneOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Milestone"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "IssueGetComment",
+      "OperationId": "issueGetComment",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/comments/{id}",
+      "Description": "Get a comment",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Comment"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200,
+        204
+      ]
+    },
+    {
+      "Name": "IssueGetCommentReactions",
+      "OperationId": "issueGetCommentReactions",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/comments/{id}/reactions",
+      "Description": "Get a list of reactions from a comment of an issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Reaction"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "IssueGetComments",
+      "OperationId": "issueGetComments",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/comments",
+      "Description": "List all comments on an issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "since",
+          "Field": "Since",
+          "In": "Query",
+          "Description": "if provided, only comments updated since the specified time are returned.",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "before",
+          "Field": "Before",
+          "In": "Query",
+          "Description": "if provided, only comments updated before the provided time are returned.",
+          "Type": {
+            "Type": "DateTime"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Comment"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "IssueGetCommentsAndTimeline",
+      "OperationId": "issueGetCommentsAndTimeline",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/timeline",
+      "Description": "List all comments and events on an issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "since",
+          "Field": "Since",
+          "In": "Query",
+          "Description": "if provided, only comments updated since the specified time are returned.",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "before",
+          "Field": "Before",
+          "In": "Query",
+          "Description": "if provided, only comments updated before the provided time are returned.",
+          "Type": {
+            "Type": "DateTime"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "TimelineComment"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "TimelineComment"
+        }
+      }
+    },
+    {
+      "Name": "IssueGetIssue",
+      "OperationId": "issueGetIssue",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}",
+      "Description": "Get an issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Issue"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "IssueGetIssueAttachment",
+      "OperationId": "issueGetIssueAttachment",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/assets/{attachment_id}",
+      "Description": "Get an issue attachment",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "attachment_id",
+          "Argument": "attachmentId",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Attachment"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "IssueGetIssueCommentAttachment",
+      "OperationId": "issueGetIssueCommentAttachment",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/comments/{id}/assets/{attachment_id}",
+      "Description": "Get a comment attachment",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "attachment_id",
+          "Argument": "attachmentId",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Attachment"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "IssueGetIssueReactions",
+      "OperationId": "issueGetIssueReactions",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/reactions",
+      "Description": "Get a list reactions of an issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Reaction"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Reaction"
+        }
+      }
+    },
+    {
+      "Name": "IssueGetLabel",
+      "OperationId": "issueGetLabel",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/labels/{id}",
+      "Description": "Get a single label",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Label"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "IssueGetLabels",
+      "OperationId": "issueGetLabels",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/labels",
+      "Description": "Get an issue's labels",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Label"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "IssueGetMilestone",
+      "OperationId": "issueGetMilestone",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/milestones/{id}",
+      "Description": "Get a milestone",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Milestone"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "IssueGetMilestonesList",
+      "OperationId": "issueGetMilestonesList",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/milestones",
+      "Description": "Get all of a repository's opened milestones",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "state",
+          "Field": "State",
+          "In": "Query",
+          "Description": "Milestone state, Recognized values are open, closed and all. Defaults to \"open\"",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "name",
+          "Field": "Name",
+          "In": "Query",
+          "Description": "filter by milestone name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Milestone"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Milestone"
+        }
+      }
+    },
+    {
+      "Name": "IssueGetRepoComments",
+      "OperationId": "issueGetRepoComments",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/comments",
+      "Description": "List all comments in a repository",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "since",
+          "Field": "Since",
+          "In": "Query",
+          "Description": "if provided, only comments updated since the provided time are returned.",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "before",
+          "Field": "Before",
+          "In": "Query",
+          "Description": "if provided, only comments updated before the provided time are returned.",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Comment"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Comment"
+        }
+      }
+    },
+    {
+      "Name": "IssueListBlocks",
+      "OperationId": "issueListBlocks",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/blocks",
+      "Description": "List issues that are blocked by this issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Issue"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Issue"
+        }
+      }
+    },
+    {
+      "Name": "IssueListIssueAttachments",
+      "OperationId": "issueListIssueAttachments",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/assets",
+      "Description": "List issue's attachments",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Attachment"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "IssueListIssueCommentAttachments",
+      "OperationId": "issueListIssueCommentAttachments",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/comments/{id}/assets",
+      "Description": "List comment's attachments",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Attachment"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "IssueListIssueDependencies",
+      "OperationId": "issueListIssueDependencies",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/dependencies",
+      "Description": "List an issue's dependencies, i.e all issues that block this issue.",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Issue"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Issue"
+        }
+      }
+    },
+    {
+      "Name": "IssueListIssues",
+      "OperationId": "issueListIssues",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues",
+      "Description": "List a repository's issues",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "state",
+          "Field": "State",
+          "In": "Query",
+          "Description": "whether issue is open or closed",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "labels",
+          "Field": "Labels",
+          "In": "Query",
+          "Description": "comma separated list of labels. Fetch only issues that have any of this labels. Non existent labels are discarded",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "q",
+          "Field": "Q",
+          "In": "Query",
+          "Description": "search string",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "type",
+          "Field": "Type",
+          "In": "Query",
+          "Description": "filter by type (issues / pulls) if set",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "milestones",
+          "Field": "Milestones",
+          "In": "Query",
+          "Description": "comma separated list of milestone names or ids. It uses names and fall back to ids. Fetch only issues that have any of this milestones. Non existent milestones are discarded",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "since",
+          "Field": "Since",
+          "In": "Query",
+          "Description": "Only show items updated after the given time. This is a timestamp in RFC 3339 format",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "before",
+          "Field": "Before",
+          "In": "Query",
+          "Description": "Only show items updated before the given time. This is a timestamp in RFC 3339 format",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "created_by",
+          "Field": "CreatedBy",
+          "In": "Query",
+          "Description": "Only show items which were created by the given user",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "assigned_by",
+          "Field": "AssignedBy",
+          "In": "Query",
+          "Description": "Only show items for which the given user is assigned",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "mentioned_by",
+          "Field": "MentionedBy",
+          "In": "Query",
+          "Description": "Only show items in which the given user was mentioned",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "sort",
+          "Field": "Sort",
+          "In": "Query",
+          "Description": "Type of sort",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Issue"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Issue"
+        }
+      }
+    },
+    {
+      "Name": "IssueListLabels",
+      "OperationId": "issueListLabels",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/labels",
+      "Description": "Get all of a repository's labels",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "sort",
+          "Field": "Sort",
+          "In": "Query",
+          "Description": "Specifies the sorting method: mostissues, leastissues, or reversealphabetically.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Label"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Label"
+        }
+      }
+    },
+    {
+      "Name": "IssuePostCommentReaction",
+      "OperationId": "issuePostCommentReaction",
+      "Method": "POST",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/comments/{id}/reactions",
+      "Description": "Add a reaction to a comment of an issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EditReactionOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Reaction"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200,
+        201
+      ]
+    },
+    {
+      "Name": "IssuePostIssueReaction",
+      "OperationId": "issuePostIssueReaction",
+      "Method": "POST",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/reactions",
+      "Description": "Add a reaction to an issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EditReactionOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Reaction"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200,
+        201
+      ]
+    },
+    {
+      "Name": "IssueRemoveIssueBlocking",
+      "OperationId": "issueRemoveIssueBlocking",
+      "Method": "DELETE",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/blocks",
+      "Description": "Unblock the issue given in the body by the issue in path",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "IssueMeta"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Issue"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "IssueRemoveIssueDependencies",
+      "OperationId": "issueRemoveIssueDependencies",
+      "Method": "DELETE",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/dependencies",
+      "Description": "Remove an issue dependency",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "IssueMeta"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Issue"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "IssueRemoveLabel",
+      "OperationId": "issueRemoveLabel",
+      "Method": "DELETE",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/labels/{identifier}",
+      "Description": "Remove a label from an issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "identifier",
+          "Argument": "identifier",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "DeleteLabelsOption"
+        }
+      },
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "IssueReplaceLabels",
+      "OperationId": "issueReplaceLabels",
+      "Method": "PUT",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/labels",
+      "Description": "Replace an issue's labels",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "IssueLabelsOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Label"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "IssueResetTime",
+      "OperationId": "issueResetTime",
+      "Method": "DELETE",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/times",
+      "Description": "Reset a tracked time of an issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "IssueSearchIssues",
+      "OperationId": "issueSearchIssues",
+      "Method": "GET",
+      "Path": "/api/v1/repos/issues/search",
+      "Description": "Search for issues across the repositories that the user has access to",
+      "Options": [
+        {
+          "Name": "state",
+          "Field": "State",
+          "In": "Query",
+          "Description": "State of the issue",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "labels",
+          "Field": "Labels",
+          "In": "Query",
+          "Description": "Comma-separated list of label names. Fetch only issues that have any of these labels. Non existent labels are discarded.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "milestones",
+          "Field": "Milestones",
+          "In": "Query",
+          "Description": "Comma-separated list of milestone names. Fetch only issues that have any of these milestones. Non existent milestones are discarded.",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "q",
+          "Field": "Q",
+          "In": "Query",
+          "Description": "Search string",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "priority_repo_id",
+          "Field": "PriorityRepoId",
+          "In": "Query",
+          "Description": "Repository ID to prioritize in the results",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "type",
+          "Field": "Type",
+          "In": "Query",
+          "Description": "Filter by issue type",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "since",
+          "Field": "Since",
+          "In": "Query",
+          "Description": "Only show issues updated after the given time (RFC 3339 format)",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "before",
+          "Field": "Before",
+          "In": "Query",
+          "Description": "Only show issues updated before the given time (RFC 3339 format)",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "assigned",
+          "Field": "Assigned",
+          "In": "Query",
+          "Description": "Filter issues or pulls assigned to the authenticated user",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "created",
+          "Field": "Created",
+          "In": "Query",
+          "Description": "Filter issues or pulls created by the authenticated user",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "mentioned",
+          "Field": "Mentioned",
+          "In": "Query",
+          "Description": "Filter issues or pulls mentioning the authenticated user",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "review_requested",
+          "Field": "ReviewRequested",
+          "In": "Query",
+          "Description": "Filter pull requests where the authenticated user's review was requested",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "reviewed",
+          "Field": "Reviewed",
+          "In": "Query",
+          "Description": "Filter pull requests reviewed by the authenticated user",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "owner",
+          "Field": "Owner",
+          "In": "Query",
+          "Description": "Filter by repository owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "team",
+          "Field": "Team",
+          "In": "Query",
+          "Description": "Filter by team (requires organization owner parameter)",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "Page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "Number of items per page",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "sort",
+          "Field": "Sort",
+          "In": "Query",
+          "Description": "Type of sort",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Issue"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Issue"
+        }
+      }
+    },
+    {
+      "Name": "IssueStartStopWatch",
+      "OperationId": "issueStartStopWatch",
+      "Method": "POST",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/stopwatch/start",
+      "Description": "Start stopwatch on an issue.",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "IssueStopStopWatch",
+      "OperationId": "issueStopStopWatch",
+      "Method": "POST",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/stopwatch/stop",
+      "Description": "Stop an issue's existing stopwatch.",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "IssueSubscriptions",
+      "OperationId": "issueSubscriptions",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/subscriptions",
+      "Description": "Get users who subscribed on an issue.",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "User"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "User"
+        }
+      }
+    },
+    {
+      "Name": "IssueTrackedTimes",
+      "OperationId": "issueTrackedTimes",
+      "Method": "GET",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/times",
+      "Description": "List an issue's tracked times",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "user",
+          "Field": "User",
+          "In": "Query",
+          "Description": "optional filter by user (available for issue managers)",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "since",
+          "Field": "Since",
+          "In": "Query",
+          "Description": "Only show times updated after the given time. This is a timestamp in RFC 3339 format",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "before",
+          "Field": "Before",
+          "In": "Query",
+          "Description": "Only show times updated before the given time. This is a timestamp in RFC 3339 format",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "TrackedTime"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "TrackedTime"
+        }
+      }
+    },
+    {
+      "Name": "MoveIssuePin",
+      "OperationId": "moveIssuePin",
+      "Method": "PATCH",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/pin/{position}",
+      "Description": "Moves the Pin to the given Position",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "position",
+          "Argument": "position",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "PinIssue",
+      "OperationId": "pinIssue",
+      "Method": "POST",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/pin",
+      "Description": "Pin an Issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "UnpinIssue",
+      "OperationId": "unpinIssue",
+      "Method": "DELETE",
+      "Path": "/api/v1/repos/{owner}/{repo}/issues/{index}/pin",
+      "Description": "Unpin an Issue",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "index",
+          "Argument": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "AddTimeOption",
+      "SchemaName": "AddTimeOption",
+      "Description": "AddTimeOption options for adding time to an issue",
+      "Fields": [
+        {
+          "Name": "Created",
+          "JsonName": "created",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Time",
+          "JsonName": "time",
+          "Description": "time in seconds",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "UserName",
+          "JsonName": "user_name",
+          "Description": "User who spent the time (optional)",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "CreateIssueCommentOption",
+      "SchemaName": "CreateIssueCommentOption",
+      "Description": "CreateIssueCommentOption options for creating a comment on an issue",
+      "Fields": [
+        {
+          "Name": "Body",
+          "JsonName": "body",
+          "Description": "The body of the comment",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "UpdatedAt",
+          "JsonName": "updated_at",
+          "Description": "The time of the comment's update, needs admin or repository owner permission",
+          "Type": {
+            "Type": "DateTime"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "CreateIssueOption",
+      "SchemaName": "CreateIssueOption",
+      "Description": "CreateIssueOption options to create one issue",
+      "Fields": [
+        {
+          "Name": "Assignee",
+          "JsonName": "assignee",
+          "Description": "deprecated",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Assignees",
+          "JsonName": "assignees",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Body",
+          "JsonName": "body",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Closed",
+          "JsonName": "closed",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "DueDate",
+          "JsonName": "due_date",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Labels",
+          "JsonName": "labels",
+          "Description": "list of label ids",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Integer64"
+            }
+          }
+        },
+        {
+          "Name": "Milestone",
+          "JsonName": "milestone",
+          "Description": "milestone id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Ref",
+          "JsonName": "ref",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "CreateMilestoneOption",
+      "SchemaName": "CreateMilestoneOption",
+      "Description": "CreateMilestoneOption options for creating a milestone",
+      "Fields": [
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "DueOn",
+          "JsonName": "due_on",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "DeleteLabelsOption",
+      "SchemaName": "DeleteLabelsOption",
+      "Description": "DeleteLabelOption options for deleting a label",
+      "Fields": [
+        {
+          "Name": "UpdatedAt",
+          "JsonName": "updated_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "EditDeadlineOption",
+      "SchemaName": "EditDeadlineOption",
+      "Description": "EditDeadlineOption options for creating a deadline",
+      "Fields": [
+        {
+          "Name": "DueDate",
+          "JsonName": "due_date",
+          "Type": {
+            "Type": "DateTime"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "EditIssueCommentOption",
+      "SchemaName": "EditIssueCommentOption",
+      "Description": "EditIssueCommentOption options for editing a comment",
+      "Fields": [
+        {
+          "Name": "Body",
+          "JsonName": "body",
+          "Description": "The body of the comment",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "UpdatedAt",
+          "JsonName": "updated_at",
+          "Description": "The time of the comment's update, needs admin or repository owner permission",
+          "Type": {
+            "Type": "DateTime"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "EditIssueOption",
+      "SchemaName": "EditIssueOption",
+      "Description": "EditIssueOption options for editing an issue",
+      "Fields": [
+        {
+          "Name": "Assignee",
+          "JsonName": "assignee",
+          "Description": "deprecated",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Assignees",
+          "JsonName": "assignees",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        },
+        {
+          "Name": "Body",
+          "JsonName": "body",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "DueDate",
+          "JsonName": "due_date",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Milestone",
+          "JsonName": "milestone",
+          "Type": {
+            "Type": "Integer64"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Ref",
+          "JsonName": "ref",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "UnsetDueDate",
+          "JsonName": "unset_due_date",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "UpdatedAt",
+          "JsonName": "updated_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "EditMilestoneOption",
+      "SchemaName": "EditMilestoneOption",
+      "Description": "EditMilestoneOption options for editing a milestone",
+      "Fields": [
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "DueOn",
+          "JsonName": "due_on",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "State",
+          "JsonName": "state",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Title",
+          "JsonName": "title",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "EditReactionOption",
+      "SchemaName": "EditReactionOption",
+      "Description": "EditReactionOption contain the reaction type",
+      "Fields": [
+        {
+          "Name": "Content",
+          "JsonName": "content",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "IssueDeadline",
+      "SchemaName": "IssueDeadline",
+      "Description": "IssueDeadline represents an issue deadline",
+      "Fields": [
+        {
+          "Name": "DueDate",
+          "JsonName": "due_date",
+          "Type": {
+            "Type": "DateTime"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "IssueLabelsOption",
+      "SchemaName": "IssueLabelsOption",
+      "Description": "IssueLabelsOption a collection of labels",
+      "Fields": [
+        {
+          "Name": "Labels",
+          "JsonName": "labels",
+          "Description": "Labels can be a list of integers representing label IDs\nor a list of strings representing label names",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Any"
+            }
+          }
+        },
+        {
+          "Name": "UpdatedAt",
+          "JsonName": "updated_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "IssueMeta",
+      "SchemaName": "IssueMeta",
+      "Description": "IssueMeta basic issue information",
+      "Fields": [
+        {
+          "Name": "Index",
+          "JsonName": "index",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Owner",
+          "JsonName": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Repo",
+          "JsonName": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Reaction",
+      "SchemaName": "Reaction",
+      "Description": "Reaction contain one reaction",
+      "Fields": [
+        {
+          "Name": "Content",
+          "JsonName": "content",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "User",
+          "JsonName": "user",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "User"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "TimelineComment",
+      "SchemaName": "TimelineComment",
+      "Description": "TimelineComment represents a timeline comment (comment of any type) on a commit or issue",
+      "Fields": [
+        {
+          "Name": "Assignee",
+          "JsonName": "assignee",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "User"
+          }
+        },
+        {
+          "Name": "AssigneeTeam",
+          "JsonName": "assignee_team",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "Team"
+          }
+        },
+        {
+          "Name": "Body",
+          "JsonName": "body",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "DependentIssue",
+          "JsonName": "dependent_issue",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "Issue"
+          }
+        },
+        {
+          "Name": "HtmlUrl",
+          "JsonName": "html_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Id",
+          "JsonName": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "IssueUrl",
+          "JsonName": "issue_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Label",
+          "JsonName": "label",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "Label"
+          }
+        },
+        {
+          "Name": "Milestone",
+          "JsonName": "milestone",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "Milestone"
+          }
+        },
+        {
+          "Name": "NewRef",
+          "JsonName": "new_ref",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "NewTitle",
+          "JsonName": "new_title",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "OldMilestone",
+          "JsonName": "old_milestone",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "Milestone"
+          }
+        },
+        {
+          "Name": "OldProjectId",
+          "JsonName": "old_project_id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "OldRef",
+          "JsonName": "old_ref",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "OldTitle",
+          "JsonName": "old_title",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "ProjectId",
+          "JsonName": "project_id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "PullRequestUrl",
+          "JsonName": "pull_request_url",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "RefAction",
+          "JsonName": "ref_action",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "RefComment",
+          "JsonName": "ref_comment",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "Comment"
+          }
+        },
+        {
+          "Name": "RefCommitSha",
+          "JsonName": "ref_commit_sha",
+          "Description": "commit SHA where issue/PR was referenced",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "RefIssue",
+          "JsonName": "ref_issue",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "Issue"
+          }
+        },
+        {
+          "Name": "RemovedAssignee",
+          "JsonName": "removed_assignee",
+          "Description": "whether the assignees were removed or added",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "ResolveDoer",
+          "JsonName": "resolve_doer",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "User"
+          }
+        },
+        {
+          "Name": "ReviewId",
+          "JsonName": "review_id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "TrackedTime",
+          "JsonName": "tracked_time",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "TrackedTime"
+          }
+        },
+        {
+          "Name": "Type",
+          "JsonName": "type",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "UpdatedAt",
+          "JsonName": "updated_at",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "User",
+          "JsonName": "user",
+          "Type": {
+            "Type": "Reference",
+            "ReferenceName": "User"
+          }
+        }
+      ]
+    }
+  ]
+}

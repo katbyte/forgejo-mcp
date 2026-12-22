@@ -1,0 +1,22 @@
+{
+  "Name": "forgejo",
+  "Package": "forgejo",
+  "Title": "Forgejo API",
+  "ApiVersion": "15.0.14+gitea-1.22.0",
+  "Source": "api-defs/forgejo-swagger-15.0.14.json",
+  "Auth": "Bearer",
+  "Workarounds": [
+    "forgejo-archive-file",
+    "forgejo-activitypub-answers",
+    "forgejo-transfer-pending",
+    "forgejo-merge-scheduled",
+    "forgejo-contents-answers",
+    "forgejo-created-status",
+    "forgejo-not-created-status",
+    "forgejo-unadopted-query",
+    "forgejo-repeated-lists"
+  ],
+  "Dates": [
+    "2006-01-02T15:04:05Z07:00"
+  ]
+}

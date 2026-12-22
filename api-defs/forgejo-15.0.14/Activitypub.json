@@ -1,0 +1,272 @@
+{
+  "Name": "Activitypub",
+  "Tag": "activitypub",
+  "Operations": [
+    {
+      "Name": "ActivitypubInstanceActor",
+      "OperationId": "activitypubInstanceActor",
+      "Method": "GET",
+      "Path": "/api/v1/activitypub/actor",
+      "Description": "Returns the instance's Actor",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "ActivitypubInstanceActorInbox",
+      "OperationId": "activitypubInstanceActorInbox",
+      "Method": "POST",
+      "Path": "/api/v1/activitypub/actor/inbox",
+      "Description": "Send to the inbox",
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "ActivitypubInstanceActorOutbox",
+      "OperationId": "activitypubInstanceActorOutbox",
+      "Method": "POST",
+      "Path": "/api/v1/activitypub/actor/outbox",
+      "Description": "Display the outbox (always empty)",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ForgeOutbox"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "ActivitypubPerson",
+      "OperationId": "activitypubPerson",
+      "Method": "GET",
+      "Path": "/api/v1/activitypub/user-id/{user-id}",
+      "Description": "Returns the Person actor for a user",
+      "PathParameters": [
+        {
+          "Name": "user-id",
+          "Argument": "userId",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "ActivitypubPersonActivity",
+      "OperationId": "activitypubPersonActivity",
+      "Method": "GET",
+      "Path": "/api/v1/activitypub/user-id/{user-id}/activities/{activity-id}/activity",
+      "Description": "Get a specific activity of the user",
+      "PathParameters": [
+        {
+          "Name": "user-id",
+          "Argument": "userId",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "activity-id",
+          "Argument": "activityId",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "ActivitypubPersonActivityNote",
+      "OperationId": "activitypubPersonActivityNote",
+      "Method": "GET",
+      "Path": "/api/v1/activitypub/user-id/{user-id}/activities/{activity-id}",
+      "Description": "Get a specific activity object of the user",
+      "PathParameters": [
+        {
+          "Name": "user-id",
+          "Argument": "userId",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "activity-id",
+          "Argument": "activityId",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "ActivitypubPersonFeed",
+      "OperationId": "activitypubPersonFeed",
+      "Method": "GET",
+      "Path": "/api/v1/activitypub/user-id/{user-id}/outbox",
+      "Description": "List the user's recorded activity",
+      "PathParameters": [
+        {
+          "Name": "user-id",
+          "Argument": "userId",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ForgeOutbox"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "ActivitypubPersonInbox",
+      "OperationId": "activitypubPersonInbox",
+      "Method": "POST",
+      "Path": "/api/v1/activitypub/user-id/{user-id}/inbox",
+      "Description": "Send to the inbox",
+      "PathParameters": [
+        {
+          "Name": "user-id",
+          "Argument": "userId",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        202
+      ]
+    },
+    {
+      "Name": "ActivitypubRepository",
+      "OperationId": "activitypubRepository",
+      "Method": "GET",
+      "Path": "/api/v1/activitypub/repository-id/{repository-id}",
+      "Description": "Returns the Repository actor for a repo",
+      "PathParameters": [
+        {
+          "Name": "repository-id",
+          "Argument": "repositoryId",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "RawObject"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "ActivitypubRepositoryInbox",
+      "OperationId": "activitypubRepositoryInbox",
+      "Method": "POST",
+      "Path": "/api/v1/activitypub/repository-id/{repository-id}/inbox",
+      "Description": "Send to the inbox",
+      "PathParameters": [
+        {
+          "Name": "repository-id",
+          "Argument": "repositoryId",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ForgeLike"
+        }
+      },
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "ActivitypubRepositoryOutbox",
+      "OperationId": "activitypubRepositoryOutbox",
+      "Method": "POST",
+      "Path": "/api/v1/activitypub/repository-id/{repository-id}/outbox",
+      "Description": "Display the outbox",
+      "PathParameters": [
+        {
+          "Name": "repository-id",
+          "Argument": "repositoryId",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ForgeOutbox"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "ForgeLike",
+      "SchemaName": "ForgeLike",
+      "Description": "ForgeLike activity data type"
+    },
+    {
+      "Name": "ForgeOutbox",
+      "SchemaName": "ForgeOutbox",
+      "Description": "ActivityStream OrderedCollection of activities"
+    }
+  ]
+}

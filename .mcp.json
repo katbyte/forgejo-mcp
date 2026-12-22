@@ -1,0 +1,8 @@
+{
+  "mcpServers": {
+    "forgejo": {
+      "command": "forgejo-mcp",
+      "args": ["serve"]
+    }
+  }
+}

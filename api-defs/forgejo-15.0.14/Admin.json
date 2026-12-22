@@ -1,0 +1,1922 @@
+{
+  "Name": "Admin",
+  "Tag": "admin",
+  "Operations": [
+    {
+      "Name": "AdminAddRuleToQuotaGroup",
+      "OperationId": "adminAddRuleToQuotaGroup",
+      "Method": "PUT",
+      "Path": "/api/v1/admin/quota/groups/{quotagroup}/rules/{quotarule}",
+      "Description": "Adds a rule to a quota group",
+      "PathParameters": [
+        {
+          "Name": "quotagroup",
+          "Argument": "quotagroup",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "quotarule",
+          "Argument": "quotarule",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "AdminAddUserToQuotaGroup",
+      "OperationId": "adminAddUserToQuotaGroup",
+      "Method": "PUT",
+      "Path": "/api/v1/admin/quota/groups/{quotagroup}/users/{username}",
+      "Description": "Add a user to a quota group",
+      "PathParameters": [
+        {
+          "Name": "quotagroup",
+          "Argument": "quotagroup",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "AdminAdoptRepository",
+      "OperationId": "adminAdoptRepository",
+      "Method": "POST",
+      "Path": "/api/v1/admin/unadopted/{owner}/{repo}",
+      "Description": "Adopt unadopted files as a repository",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "AdminCreateHook",
+      "OperationId": "adminCreateHook",
+      "Method": "POST",
+      "Path": "/api/v1/admin/hooks",
+      "Description": "Create a hook",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CreateHookOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Hook"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "AdminCreateOrg",
+      "OperationId": "adminCreateOrg",
+      "Method": "POST",
+      "Path": "/api/v1/admin/users/{username}/orgs",
+      "Description": "Create an organization",
+      "PathParameters": [
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CreateOrgOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Organization"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "AdminCreatePublicKey",
+      "OperationId": "adminCreatePublicKey",
+      "Method": "POST",
+      "Path": "/api/v1/admin/users/{username}/keys",
+      "Description": "Add an SSH public key to user's account",
+      "PathParameters": [
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CreateKeyOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "PublicKey"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "AdminCreateQuotaGroup",
+      "OperationId": "adminCreateQuotaGroup",
+      "Method": "POST",
+      "Path": "/api/v1/admin/quota/groups",
+      "Description": "Create a new quota group",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CreateQuotaGroupOptions"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "QuotaGroup"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "AdminCreateQuotaRule",
+      "OperationId": "adminCreateQuotaRule",
+      "Method": "POST",
+      "Path": "/api/v1/admin/quota/rules",
+      "Description": "Create a new quota rule",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CreateQuotaRuleOptions"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "QuotaRuleInfo"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "AdminCreateRepo",
+      "OperationId": "adminCreateRepo",
+      "Method": "POST",
+      "Path": "/api/v1/admin/users/{username}/repos",
+      "Description": "Create a repository on behalf of a user",
+      "PathParameters": [
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CreateRepoOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Repository"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "AdminCreateUser",
+      "OperationId": "adminCreateUser",
+      "Method": "POST",
+      "Path": "/api/v1/admin/users",
+      "Description": "Create a user account",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "CreateUserOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "User"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    },
+    {
+      "Name": "AdminCronList",
+      "OperationId": "adminCronList",
+      "Method": "GET",
+      "Path": "/api/v1/admin/cron",
+      "Description": "List cron tasks",
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Cron"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Cron"
+        }
+      }
+    },
+    {
+      "Name": "AdminCronRun",
+      "OperationId": "adminCronRun",
+      "Method": "POST",
+      "Path": "/api/v1/admin/cron/{task}",
+      "Description": "Run cron task",
+      "PathParameters": [
+        {
+          "Name": "task",
+          "Argument": "task",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "AdminDeleteHook",
+      "OperationId": "adminDeleteHook",
+      "Method": "DELETE",
+      "Path": "/api/v1/admin/hooks/{id}",
+      "Description": "Delete a hook",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "AdminDeleteQuotaGroup",
+      "OperationId": "adminDeleteQuotaGroup",
+      "Method": "DELETE",
+      "Path": "/api/v1/admin/quota/groups/{quotagroup}",
+      "Description": "Delete a quota group",
+      "PathParameters": [
+        {
+          "Name": "quotagroup",
+          "Argument": "quotagroup",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "AdminDeleteQuotaRule",
+      "OperationId": "adminDeleteQuotaRule",
+      "Method": "DELETE",
+      "Path": "/api/v1/admin/quota/rules/{quotarule}",
+      "Description": "Deletes a quota rule",
+      "PathParameters": [
+        {
+          "Name": "quotarule",
+          "Argument": "quotarule",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "AdminDeleteUnadoptedRepository",
+      "OperationId": "adminDeleteUnadoptedRepository",
+      "Method": "DELETE",
+      "Path": "/api/v1/admin/unadopted/{owner}/{repo}",
+      "Description": "Delete unadopted files",
+      "PathParameters": [
+        {
+          "Name": "owner",
+          "Argument": "owner",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "repo",
+          "Argument": "repo",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "AdminDeleteUser",
+      "OperationId": "adminDeleteUser",
+      "Method": "DELETE",
+      "Path": "/api/v1/admin/users/{username}",
+      "Description": "Delete user account",
+      "PathParameters": [
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Options": [
+        {
+          "Name": "purge",
+          "Field": "Purge",
+          "In": "Query",
+          "Description": "purge the user from the system completely",
+          "Type": {
+            "Type": "Boolean"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "AdminDeleteUserEmails",
+      "OperationId": "adminDeleteUserEmails",
+      "Method": "DELETE",
+      "Path": "/api/v1/admin/users/{username}/emails",
+      "Description": "Delete email addresses from a user's account",
+      "PathParameters": [
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "DeleteEmailOption"
+        }
+      },
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "AdminDeleteUserPublicKey",
+      "OperationId": "adminDeleteUserPublicKey",
+      "Method": "DELETE",
+      "Path": "/api/v1/admin/users/{username}/keys/{id}",
+      "Description": "Remove a public key from user's account",
+      "PathParameters": [
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "AdminEditHook",
+      "OperationId": "adminEditHook",
+      "Method": "PATCH",
+      "Path": "/api/v1/admin/hooks/{id}",
+      "Description": "Update a hook",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EditHookOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Hook"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "AdminEditQuotaRule",
+      "OperationId": "adminEditQuotaRule",
+      "Method": "PATCH",
+      "Path": "/api/v1/admin/quota/rules/{quotarule}",
+      "Description": "Change an existing quota rule",
+      "PathParameters": [
+        {
+          "Name": "quotarule",
+          "Argument": "quotarule",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EditQuotaRuleOptions"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "QuotaRuleInfo"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "AdminEditUser",
+      "OperationId": "adminEditUser",
+      "Method": "PATCH",
+      "Path": "/api/v1/admin/users/{username}",
+      "Description": "Edit an existing user",
+      "PathParameters": [
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "EditUserOption"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "User"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "AdminGetActionRunJobs",
+      "OperationId": "adminGetActionRunJobs",
+      "Method": "GET",
+      "Path": "/api/v1/admin/actions/runners/jobs",
+      "Description": "Get action run jobs",
+      "Options": [
+        {
+          "Name": "labels",
+          "Field": "Labels",
+          "In": "Query",
+          "Description": "a comma separated list of labels to search for",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "ActionRunJob"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "AdminGetAllEmails",
+      "OperationId": "adminGetAllEmails",
+      "Method": "GET",
+      "Path": "/api/v1/admin/emails",
+      "Description": "List all users' email addresses",
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Email"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Email"
+        }
+      }
+    },
+    {
+      "Name": "AdminGetAllOrgs",
+      "OperationId": "adminGetAllOrgs",
+      "Method": "GET",
+      "Path": "/api/v1/admin/orgs",
+      "Description": "List all organizations",
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Organization"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Organization"
+        }
+      }
+    },
+    {
+      "Name": "AdminGetHook",
+      "OperationId": "adminGetHook",
+      "Method": "GET",
+      "Path": "/api/v1/admin/hooks/{id}",
+      "Description": "Get a hook",
+      "PathParameters": [
+        {
+          "Name": "id",
+          "Argument": "id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "Hook"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "AdminGetQuotaGroup",
+      "OperationId": "adminGetQuotaGroup",
+      "Method": "GET",
+      "Path": "/api/v1/admin/quota/groups/{quotagroup}",
+      "Description": "Get information about the quota group",
+      "PathParameters": [
+        {
+          "Name": "quotagroup",
+          "Argument": "quotagroup",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "QuotaGroup"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "AdminGetQuotaRule",
+      "OperationId": "adminGetQuotaRule",
+      "Method": "GET",
+      "Path": "/api/v1/admin/quota/rules/{quotarule}",
+      "Description": "Get information about a quota rule",
+      "PathParameters": [
+        {
+          "Name": "quotarule",
+          "Argument": "quotarule",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "QuotaRuleInfo"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "AdminGetRegistrationToken",
+      "OperationId": "adminGetRegistrationToken",
+      "Method": "GET",
+      "Path": "/api/v1/admin/runners/registration-token",
+      "Description": "Get a runner registration token for registering global runners",
+      "Deprecated": true,
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "RegistrationToken"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "AdminGetRunnerRegistrationToken",
+      "OperationId": "adminGetRunnerRegistrationToken",
+      "Method": "GET",
+      "Path": "/api/v1/admin/actions/runners/registration-token",
+      "Description": "Get a runner registration token for registering global runners",
+      "Deprecated": true,
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "RegistrationToken"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "AdminGetUserQuota",
+      "OperationId": "adminGetUserQuota",
+      "Method": "GET",
+      "Path": "/api/v1/admin/users/{username}/quota",
+      "Description": "Get the user's quota info",
+      "PathParameters": [
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "QuotaInfo"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "AdminListHooks",
+      "OperationId": "adminListHooks",
+      "Method": "GET",
+      "Path": "/api/v1/admin/hooks",
+      "Description": "List global (system) webhooks",
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Hook"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Hook"
+        }
+      }
+    },
+    {
+      "Name": "AdminListQuotaGroups",
+      "OperationId": "adminListQuotaGroups",
+      "Method": "GET",
+      "Path": "/api/v1/admin/quota/groups",
+      "Description": "List the available quota groups",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "QuotaGroup"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "AdminListQuotaRules",
+      "OperationId": "adminListQuotaRules",
+      "Method": "GET",
+      "Path": "/api/v1/admin/quota/rules",
+      "Description": "List the available quota rules",
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "QuotaRuleInfo"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "AdminListUserEmails",
+      "OperationId": "adminListUserEmails",
+      "Method": "GET",
+      "Path": "/api/v1/admin/users/{username}/emails",
+      "Description": "List all email addresses for a user",
+      "PathParameters": [
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Email"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "AdminListUsersInQuotaGroup",
+      "OperationId": "adminListUsersInQuotaGroup",
+      "Method": "GET",
+      "Path": "/api/v1/admin/quota/groups/{quotagroup}/users",
+      "Description": "List users in a quota group",
+      "PathParameters": [
+        {
+          "Name": "quotagroup",
+          "Argument": "quotagroup",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "User"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "AdminRemoveRuleFromQuotaGroup",
+      "OperationId": "adminRemoveRuleFromQuotaGroup",
+      "Method": "DELETE",
+      "Path": "/api/v1/admin/quota/groups/{quotagroup}/rules/{quotarule}",
+      "Description": "Removes a rule from a quota group",
+      "PathParameters": [
+        {
+          "Name": "quotagroup",
+          "Argument": "quotagroup",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "quotarule",
+          "Argument": "quotarule",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "AdminRemoveUserFromQuotaGroup",
+      "OperationId": "adminRemoveUserFromQuotaGroup",
+      "Method": "DELETE",
+      "Path": "/api/v1/admin/quota/groups/{quotagroup}/users/{username}",
+      "Description": "Remove a user from a quota group",
+      "PathParameters": [
+        {
+          "Name": "quotagroup",
+          "Argument": "quotagroup",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "AdminRenameUser",
+      "OperationId": "adminRenameUser",
+      "Method": "POST",
+      "Path": "/api/v1/admin/users/{username}/rename",
+      "Description": "Rename a user",
+      "PathParameters": [
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "RenameUserOption"
+        }
+      },
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "AdminSearchEmails",
+      "OperationId": "adminSearchEmails",
+      "Method": "GET",
+      "Path": "/api/v1/admin/emails/search",
+      "Description": "Search users' email addresses",
+      "Options": [
+        {
+          "Name": "q",
+          "Field": "Q",
+          "In": "Query",
+          "Description": "keyword",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "Email"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "Email"
+        }
+      }
+    },
+    {
+      "Name": "AdminSearchRunJobs",
+      "OperationId": "adminSearchRunJobs",
+      "Method": "GET",
+      "Path": "/api/v1/admin/runners/jobs",
+      "Description": "Search action jobs according to filter conditions",
+      "Deprecated": true,
+      "Options": [
+        {
+          "Name": "labels",
+          "Field": "Labels",
+          "In": "Query",
+          "Description": "a comma separated list of run job labels to search for",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "ActionRunJob"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "AdminSearchUsers",
+      "OperationId": "adminSearchUsers",
+      "Method": "GET",
+      "Path": "/api/v1/admin/users",
+      "Description": "Search users according filter conditions",
+      "Options": [
+        {
+          "Name": "source_id",
+          "Field": "SourceId",
+          "In": "Query",
+          "Description": "ID of the user's login source to search for",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "login_name",
+          "Field": "LoginName",
+          "In": "Query",
+          "Description": "user's login name to search for",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "sort",
+          "Field": "Sort",
+          "In": "Query",
+          "Description": "sort order of results",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "User"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "User"
+        }
+      }
+    },
+    {
+      "Name": "AdminSetUserQuotaGroups",
+      "OperationId": "adminSetUserQuotaGroups",
+      "Method": "POST",
+      "Path": "/api/v1/admin/users/{username}/quota/groups",
+      "Description": "Set the user's quota groups to a given list.",
+      "PathParameters": [
+        {
+          "Name": "username",
+          "Argument": "username",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "SetUserQuotaGroupsOptions"
+        }
+      },
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "AdminUnadoptedList",
+      "OperationId": "adminUnadoptedList",
+      "Method": "GET",
+      "Path": "/api/v1/admin/unadopted",
+      "Description": "List unadopted repositories",
+      "Options": [
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "query",
+          "Field": "Query",
+          "In": "Query",
+          "Description": "pattern of repositories to search for",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "String"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "String"
+        }
+      }
+    },
+    {
+      "Name": "DeleteAdminRunner",
+      "OperationId": "deleteAdminRunner",
+      "Method": "DELETE",
+      "Path": "/api/v1/admin/actions/runners/{runner_id}",
+      "Description": "Delete a particular runner, no matter whether it is a global runner or scoped to an organization, user, or repository",
+      "PathParameters": [
+        {
+          "Name": "runner_id",
+          "Argument": "runnerId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "ExpectedStatusCodes": [
+        204
+      ]
+    },
+    {
+      "Name": "GetAdminRunner",
+      "OperationId": "getAdminRunner",
+      "Method": "GET",
+      "Path": "/api/v1/admin/actions/runners/{runner_id}",
+      "Description": "Get a particular runner, no matter whether it is a global runner or scoped to an organization, user, or repository",
+      "PathParameters": [
+        {
+          "Name": "runner_id",
+          "Argument": "runnerId",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "ActionRunner"
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ]
+    },
+    {
+      "Name": "GetAdminRunners",
+      "OperationId": "getAdminRunners",
+      "Method": "GET",
+      "Path": "/api/v1/admin/actions/runners",
+      "Description": "Get all runners, no matter whether they are global runners or scoped to an organization, user, or repository",
+      "Options": [
+        {
+          "Name": "visible",
+          "Field": "Visible",
+          "In": "Query",
+          "Description": "whether to include all visible runners (true) or only those that are directly owned by the instance (false)",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "page",
+          "Field": "Page",
+          "In": "Query",
+          "Description": "page number of results to return (1-based)",
+          "Type": {
+            "Type": "Integer"
+          }
+        },
+        {
+          "Name": "limit",
+          "Field": "Limit",
+          "In": "Query",
+          "Description": "page size of results",
+          "Type": {
+            "Type": "Integer"
+          }
+        }
+      ],
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "List",
+          "NestedItem": {
+            "Type": "Reference",
+            "ReferenceName": "ActionRunner"
+          }
+        }
+      },
+      "ExpectedStatusCodes": [
+        200
+      ],
+      "Pageable": {
+        "StartIndexOption": "Page",
+        "LimitOption": "Limit",
+        "ByPage": true,
+        "ItemsField": "",
+        "TotalField": "",
+        "TotalHeader": "X-Total-Count",
+        "ItemType": {
+          "Type": "Reference",
+          "ReferenceName": "ActionRunner"
+        }
+      }
+    },
+    {
+      "Name": "RegisterAdminRunner",
+      "OperationId": "registerAdminRunner",
+      "Method": "POST",
+      "Path": "/api/v1/admin/actions/runners",
+      "Description": "Register a new global runner",
+      "Request": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "RegisterRunnerOptions"
+        }
+      },
+      "Response": {
+        "ContentType": "application/json",
+        "Type": {
+          "Type": "Reference",
+          "ReferenceName": "RegisterRunnerResponse"
+        }
+      },
+      "ExpectedStatusCodes": [
+        201
+      ]
+    }
+  ],
+  "Models": [
+    {
+      "Name": "CreateQuotaGroupOptions",
+      "SchemaName": "CreateQuotaGroupOptions",
+      "Description": "CreateQutaGroupOptions represents the options for creating a quota group",
+      "Fields": [
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Description": "Name of the quota group to create",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Rules",
+          "JsonName": "rules",
+          "Description": "Rules to add to the newly created group.\nIf a rule does not exist, it will be created.",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "Reference",
+              "ReferenceName": "CreateQuotaRuleOptions"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "CreateQuotaRuleOptions",
+      "SchemaName": "CreateQuotaRuleOptions",
+      "Description": "CreateQuotaRuleOptions represents the options for creating a quota rule",
+      "Fields": [
+        {
+          "Name": "Limit",
+          "JsonName": "limit",
+          "Description": "The limit set by the rule",
+          "Type": {
+            "Type": "Integer64"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Description": "Name of the rule to create",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Subjects",
+          "JsonName": "subjects",
+          "Description": "The subjects affected by the rule",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "CreateUserOption",
+      "SchemaName": "CreateUserOption",
+      "Description": "CreateUserOption create user options",
+      "Fields": [
+        {
+          "Name": "CreatedAt",
+          "JsonName": "created_at",
+          "Description": "For explicitly setting the user creation timestamp. Useful when users are\nmigrated from other systems. When omitted, the user's creation timestamp\nwill be set to \"now\".",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Email",
+          "JsonName": "email",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "FullName",
+          "JsonName": "full_name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "LoginName",
+          "JsonName": "login_name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "MustChangePassword",
+          "JsonName": "must_change_password",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Restricted",
+          "JsonName": "restricted",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "SendNotify",
+          "JsonName": "send_notify",
+          "Type": {
+            "Type": "Boolean"
+          }
+        },
+        {
+          "Name": "SourceId",
+          "JsonName": "source_id",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Username",
+          "JsonName": "username",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Visibility",
+          "JsonName": "visibility",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "Cron",
+      "SchemaName": "Cron",
+      "Description": "Cron represents a Cron task",
+      "Fields": [
+        {
+          "Name": "ExecTimes",
+          "JsonName": "exec_times",
+          "Type": {
+            "Type": "Integer64"
+          }
+        },
+        {
+          "Name": "Name",
+          "JsonName": "name",
+          "Type": {
+            "Type": "String"
+          }
+        },
+        {
+          "Name": "Next",
+          "JsonName": "next",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Prev",
+          "JsonName": "prev",
+          "Type": {
+            "Type": "DateTime"
+          }
+        },
+        {
+          "Name": "Schedule",
+          "JsonName": "schedule",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "EditQuotaRuleOptions",
+      "SchemaName": "EditQuotaRuleOptions",
+      "Description": "EditQuotaRuleOptions represents the options for editing a quota rule",
+      "Fields": [
+        {
+          "Name": "Limit",
+          "JsonName": "limit",
+          "Description": "The limit set by the rule",
+          "Type": {
+            "Type": "Integer64"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Subjects",
+          "JsonName": "subjects",
+          "Description": "The subjects affected by the rule",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    },
+    {
+      "Name": "EditUserOption",
+      "SchemaName": "EditUserOption",
+      "Description": "EditUserOption edit user options",
+      "Fields": [
+        {
+          "Name": "Active",
+          "JsonName": "active",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Admin",
+          "JsonName": "admin",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "AllowCreateOrganization",
+          "JsonName": "allow_create_organization",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "AllowGitHook",
+          "JsonName": "allow_git_hook",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "AllowImportLocal",
+          "JsonName": "allow_import_local",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Description",
+          "JsonName": "description",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Email",
+          "JsonName": "email",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "FullName",
+          "JsonName": "full_name",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "HideEmail",
+          "JsonName": "hide_email",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Location",
+          "JsonName": "location",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "LoginName",
+          "JsonName": "login_name",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "MaxRepoCreation",
+          "JsonName": "max_repo_creation",
+          "Type": {
+            "Type": "Integer64"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "MustChangePassword",
+          "JsonName": "must_change_password",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Password",
+          "JsonName": "password",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "ProhibitLogin",
+          "JsonName": "prohibit_login",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Pronouns",
+          "JsonName": "pronouns",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Restricted",
+          "JsonName": "restricted",
+          "Type": {
+            "Type": "Boolean"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "SourceId",
+          "JsonName": "source_id",
+          "Type": {
+            "Type": "Integer64"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Visibility",
+          "JsonName": "visibility",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        },
+        {
+          "Name": "Website",
+          "JsonName": "website",
+          "Type": {
+            "Type": "String"
+          },
+          "KeepsNull": true
+        }
+      ]
+    },
+    {
+      "Name": "RenameUserOption",
+      "SchemaName": "RenameUserOption",
+      "Description": "RenameUserOption options when renaming a user",
+      "Fields": [
+        {
+          "Name": "NewUsername",
+          "JsonName": "new_username",
+          "Description": "New username for this user. This name cannot be in use yet by any other user.",
+          "Type": {
+            "Type": "String"
+          }
+        }
+      ]
+    },
+    {
+      "Name": "SetUserQuotaGroupsOptions",
+      "SchemaName": "SetUserQuotaGroupsOptions",
+      "Description": "SetUserQuotaGroupsOptions represents the quota groups of a user",
+      "Fields": [
+        {
+          "Name": "Groups",
+          "JsonName": "groups",
+          "Description": "Quota groups the user shall have",
+          "Type": {
+            "Type": "List",
+            "NestedItem": {
+              "Type": "String"
+            }
+          }
+        }
+      ]
+    }
+  ]
+}
