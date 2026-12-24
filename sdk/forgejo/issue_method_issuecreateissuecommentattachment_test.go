@@ -31,7 +31,7 @@ func TestOperationIssueCreateIssueCommentAttachment(t *testing.T) {
 	expectQuery(t, r, "updated_at", "2024-03-04T05:06:07Z")
 	_, files := sentParts(t, r, body)
 	if got := files["attachment"]; got != "v-Attachment.bin: raw bytes" {
-		t.Errorf("file attachment = %q, want %q", got, "v-Attachment.bin: raw bytes")
+		t.Errorf("the file sent as attachment = %q, want %q", got, "v-Attachment.bin: raw bytes")
 	}
 	if result.HttpResponse == nil || result.HttpResponse.StatusCode != http.StatusCreated {
 		t.Fatalf("HttpResponse = %+v", result.HttpResponse)

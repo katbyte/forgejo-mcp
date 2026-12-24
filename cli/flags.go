@@ -22,6 +22,7 @@ type FlagData struct {
 	ReadOnly     bool     `mapstructure:"read-only"`
 	EnableWrite  bool     `mapstructure:"enable-write"`
 	EnableDelete bool     `mapstructure:"enable-delete"`
+	Ask          bool     `mapstructure:"ask"`
 	Toolsets     []string `mapstructure:"toolsets"`
 	AllowTools   []string `mapstructure:"allow-tools"`
 	DenyTools    []string `mapstructure:"deny-tools"`
@@ -40,6 +41,7 @@ var envNames = map[string]string{ //nolint:gosec // G101: these are env var name
 	"read-only":     "FORGEJO_READ_ONLY",
 	"enable-write":  "FORGEJO_ENABLE_WRITE",
 	"enable-delete": "FORGEJO_ENABLE_DELETE",
+	"ask":           "FORGEJO_ASK",
 	"toolsets":      "FORGEJO_TOOLSETS",
 	"allow-tools":   "FORGEJO_ALLOW_TOOLS",
 	"deny-tools":    "FORGEJO_DENY_TOOLS",
@@ -55,7 +57,8 @@ func configureFlags(root *cobra.Command) error {
 	pflags.StringP("token", "t", "", "a Forgejo access token, made under Settings, Applications (consider exporting to FORGEJO_TOKEN instead)")
 	pflags.Bool("enable-write", false, "register the tools that change something; without it every tool only reads")
 	pflags.Bool("enable-delete", false, "register the tools that delete as well; needs --enable-write")
-	pflags.Bool("read-only", false, "register only tools that never change anything: the default, said out loud, and refused beside --enable-write")
+	pflags.Bool("ask", false, "ask the person at the client before each call of a tool that changes or deletes, refusing a client that cannot ask; needs --enable-write")
+	pflags.Bool("read-only", false, "register only tools that never change anything: the default, said out loud, and refused beside --enable-write or --ask")
 	pflags.StringSlice("toolsets", nil, "groups of tools to register: all, "+strings.Join(tools.ToolsetOrder, ", ")+" (core is the default and always included), or a resource family like repo")
 	pflags.StringSlice("allow-tools", nil, "tools to register by name, prefix globs like repo_*, or the essential preset: added to the --toolsets given, or with no --toolsets the only tools registered")
 	pflags.StringSlice("deny-tools", nil, "never register these tools: names or prefix globs like *_delete; it is how a toolset is narrowed")
@@ -157,10 +160,13 @@ var DefaultToolsets = []string{"core", "audit"}
 // load, so the default set is not added to it. Beside --toolsets it adds its tools to the sets.
 //
 // A session only reads unless --enable-write says otherwise. --read-only is taken because the other katbyte MCP servers are started with it, and here
-// says what is already so: beside --enable-write it is a contradiction, and refused.
+// says what is already so: beside --enable-write or --ask it is a contradiction, and refused.
 func (f *FlagData) ToolOptions() (tools.Options, error) {
 	if f.ReadOnly && f.EnableWrite {
 		return tools.Options{}, errors.New("--read-only and --enable-write contradict each other: give one")
+	}
+	if f.ReadOnly && f.Ask {
+		return tools.Options{}, errors.New("--read-only and --ask contradict each other: give one")
 	}
 	sets := f.Toolsets
 	if len(sets) == 0 && len(f.AllowTools) == 0 {
@@ -170,6 +176,7 @@ func (f *FlagData) ToolOptions() (tools.Options, error) {
 	return tools.Options{
 		EnableWrite:  f.EnableWrite,
 		EnableDelete: f.EnableDelete,
+		Ask:          f.Ask,
 		Toolsets:     sets,
 		Allow:        f.AllowTools,
 		Deny:         f.DenyTools,

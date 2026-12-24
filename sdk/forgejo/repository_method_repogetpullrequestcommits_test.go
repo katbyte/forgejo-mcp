@@ -74,8 +74,7 @@ func TestOperationRepoGetPullRequestCommits(t *testing.T) {
 func TestOperationRepoGetPullRequestCommitsComplete(t *testing.T) {
 	t.Parallel()
 
-	// the three ways a walk ends: the total is reached, an empty page when the
-	// server reports no total, and a page shorter than the limit
+	// the ways a walk ends: the total is reached, an empty page whatever the total says, and a page shorter than the limit
 	for _, tc := range []struct {
 		name         string
 		total, pages int
@@ -85,6 +84,7 @@ func TestOperationRepoGetPullRequestCommitsComplete(t *testing.T) {
 	}{
 		{"total reached", 2, 9, RepoGetPullRequestCommitsOptions{Limit: new(1)}, 2, []string{"1", "2"}},
 		{"empty page", 0, 2, RepoGetPullRequestCommitsOptions{Limit: new(1)}, 2, []string{"1", "2", "3"}},
+		{"total past the end", 6, 1, RepoGetPullRequestCommitsOptions{Limit: new(2)}, 1, []string{"1", "2"}},
 		{"capped page", 3, 9, RepoGetPullRequestCommitsOptions{Limit: new(2)}, 3, []string{"1", "2", "3"}},
 		{"capped page, no total", 0, 2, RepoGetPullRequestCommitsOptions{Limit: new(2)}, 2, []string{"1", "2", "3"}},
 	} {

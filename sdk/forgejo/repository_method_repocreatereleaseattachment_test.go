@@ -33,7 +33,7 @@ func TestOperationRepoCreateReleaseAttachment(t *testing.T) {
 		t.Errorf("part external_url = %q, want %q in the body alone", got, []string{"v-ExternalUrl"})
 	}
 	if got := files["attachment"]; got != "v-Attachment.bin: raw bytes" {
-		t.Errorf("file attachment = %q, want %q", got, "v-Attachment.bin: raw bytes")
+		t.Errorf("the file sent as attachment = %q, want %q", got, "v-Attachment.bin: raw bytes")
 	}
 	if result.HttpResponse == nil || result.HttpResponse.StatusCode != http.StatusCreated {
 		t.Fatalf("HttpResponse = %+v", result.HttpResponse)

@@ -25,6 +25,9 @@ type Options struct {
 	// EnableDelete registers the tools that delete. A delete is a change, so it needs EnableWrite too, and is refused without it rather than quietly
 	// registering nothing.
 	EnableDelete bool
+	// Ask has each call of a tool that changes or deletes, as EnableWrite and EnableDelete load them, wait for the person at the client to say yes
+	// first. It needs EnableWrite: with nothing loaded that changes, there is nothing to ask about. A client that cannot ask its user is refused.
+	Ask bool
 	// Toolsets, when set, restricts registration to the named groups (see Toolsets). "core" is always included, so a set can be asked for on its own.
 	// Allow adds to them and Deny takes away.
 	Toolsets []string
@@ -68,6 +71,9 @@ func (r *registry) queued() *mcpregistry.Registry {
 			// most tools are never called in a session, and a built schema is most of what an idle server holds; the server is made with
 			// server.FixedTools, and TestCheckSchemas builds them all
 			SchemasOnFirstCall: true,
+			// a dry run, and a call without confirm of a tool that takes it, change nothing, so with --ask they are run without asking
+			DryRun:  "dry_run",
+			Confirm: "confirm",
 		})
 	}
 
@@ -103,6 +109,9 @@ func (o *Options) check() error {
 	if o.EnableDelete && !o.EnableWrite {
 		return errors.New("--enable-delete needs --enable-write (FORGEJO_ENABLE_WRITE=true) beside it: a delete is a change, and no change is made without that")
 	}
+	if o.Ask && !o.EnableWrite {
+		return errors.New("--ask needs --enable-write (FORGEJO_ENABLE_WRITE=true) beside it: it asks before each change that loads, and with none there is nothing to ask about")
+	}
 
 	return nil
 }
@@ -113,6 +122,7 @@ func (o *Options) selection() mcpregistry.Selection {
 	return mcpregistry.Selection{
 		ReadOnly:     !o.EnableWrite,
 		EnableDelete: o.EnableDelete,
+		Ask:          o.Ask,
 		Toolsets:     o.Toolsets,
 		Allow:        o.Allow,
 		Deny:         o.Deny,

@@ -3,6 +3,7 @@
 Out of the box every tool only reads. This is what to know before switching changes on.
 
 - **Changes are off until switched on.** Tools that change something load only with `--enable-write`. Tools that delete something load only with `--enable-delete` as well.
+- **`--ask` asks you first.** With it beside them, each change and delete waits for your yes at the client. A dry run, or a call without `confirm`, is not asked about.
 - **A change can be tried first.** A change takes `dry_run` and says what it would do. A deletion, a transfer or a merge says what would happen, and does nothing until called with `confirm`.
 - **What was changed is read back.** The answer is Forgejo's own record after the change, not what was sent. Where Forgejo quietly left something out, the answer says so: a protection rule keeps only users and teams that can write.
 - **Asking twice changes nothing more.** A change already made says "nothing to do" rather than doing it again.

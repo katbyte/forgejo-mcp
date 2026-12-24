@@ -8,7 +8,8 @@ Every option can be passed as a command-line flag, an environment variable, or a
 | `FORGEJO_TOKEN` | `--token`, `-t` | a Forgejo access token, made under Settings, Applications |
 | `FORGEJO_ENABLE_WRITE` | `--enable-write` | load the tools that change something; without it every tool only reads |
 | `FORGEJO_ENABLE_DELETE` | `--enable-delete` | load the tools that delete as well; needs `--enable-write` |
-| `FORGEJO_READ_ONLY` | `--read-only` | load only tools that read: the default, said out loud, and refused beside `--enable-write` |
+| `FORGEJO_ASK` | `--ask` | ask the person at the client before each change or delete those two load; needs `--enable-write` |
+| `FORGEJO_READ_ONLY` | `--read-only` | load only tools that read: the default, said out loud, and refused beside `--enable-write` or `--ask` |
 | `FORGEJO_TOOLSETS` | `--toolsets` | the groups of tools to load, `core,audit` unless set; see [toolsets.md](toolsets.md) |
 | `FORGEJO_ALLOW_TOOLS` | `--allow-tools` | load these tools too, by name or a pattern such as `repo_*` |
 | `FORGEJO_DENY_TOOLS` | `--deny-tools` | never load these tools, by name or a pattern such as `*_delete` |

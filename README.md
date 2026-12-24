@@ -63,6 +63,7 @@ The audits load by default and only read. Start with `audit_all`, then call the 
 Out of the box every tool only reads.
 
 - `--enable-write` loads the tools that change something. `--enable-delete` loads the ones that delete something as well.
+- `--ask` beside them has each change and delete wait for your yes at the client.
 - A change takes `dry_run` and says what it would do. A deletion, transfer or merge does nothing until called with `confirm`.
 - Some changes are bigger than they look: deleting a repository takes its history out of everyone's activity. Read [docs/changing-things.md](docs/changing-things.md) first.
 
