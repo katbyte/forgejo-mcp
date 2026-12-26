@@ -10,9 +10,6 @@ import (
 )
 
 func main() {
-	// the log level comes from FORGEJO_LOG; read it once here, before anything logs
-	clog.SetLevelFromEnv("FORGEJO_LOG")
-
 	if err := cli.Make().Execute(); err != nil {
 		clog.Log.Error(c.Sprintf("<red>forgejo-mcp:</> %v", err))
 
