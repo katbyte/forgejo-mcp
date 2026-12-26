@@ -9,7 +9,6 @@ Every option can be passed as a command-line flag, an environment variable, or a
 | `FORGEJO_ENABLE_WRITE` | `--enable-write` | load the tools that change something; without it every tool only reads |
 | `FORGEJO_ENABLE_DELETE` | `--enable-delete` | load the tools that delete as well; needs `--enable-write` |
 | `FORGEJO_ASK` | `--ask` | ask the person at the client before each change or delete those two load; needs `--enable-write` |
-| `FORGEJO_READ_ONLY` | `--read-only` | load only tools that read: the default, said out loud, and refused beside `--enable-write` or `--ask` |
 | `FORGEJO_TOOLSETS` | `--toolsets` | the groups of tools to load, `core,audit` unless set; see [toolsets.md](toolsets.md) |
 | `FORGEJO_ALLOW_TOOLS` | `--allow-tools` | load these tools too, by name or a pattern such as `repo_*` |
 | `FORGEJO_DENY_TOOLS` | `--deny-tools` | never load these tools, by name or a pattern such as `*_delete` |
@@ -17,6 +16,7 @@ Every option can be passed as a command-line flag, an environment variable, or a
 | `FORGEJO_LISTEN` | `--listen` | serve over HTTP on this address (e.g. `:8080`) instead of stdio |
 | `FORGEJO_AUTH_TOKEN` | `--auth-token` | the token clients must send over HTTP; required with `--listen` |
 | `FORGEJO_ALLOW_NO_AUTH` | `--allow-no-auth` | serve HTTP with no token at all: anyone who can reach the port can use every tool |
+| `FORGEJO_CONFIG` | `--config` | read settings from this file, in place of `~/.forgejo-mcp` |
 
 ## The access token
 
@@ -30,7 +30,7 @@ A tool refused for a scope says so. `forgejo-mcp info` shows who the token is an
 
 ## Configuration file
 
-A `.forgejo-mcp` file in your home directory holds settings for every project. One in the current directory holds a project's own, which win. Keys are the variable names, with or without the `FORGEJO_` prefix:
+A `.forgejo-mcp` file in your home directory holds settings. `--config` names another file to read in its place, and no file in the current directory is read. A name in the file that is no setting stops the start, and says which. Keys are the variable names, with or without the `FORGEJO_` prefix:
 
 ```env
 SERVER=https://git.example.com
@@ -38,7 +38,7 @@ TOKEN=...
 ENABLE_WRITE=true
 ```
 
-A flag or an environment variable beats either file.
+A flag or an environment variable beats the file.
 
 ## Run as a service (HTTP transport)
 

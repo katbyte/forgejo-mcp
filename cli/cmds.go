@@ -13,7 +13,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func Make() (*cobra.Command, error) {
+func Make() *cobra.Command {
 	root := &cobra.Command{
 		Use:   "forgejo-mcp [command]",
 		Short: "forgejo-mcp is an MCP server and CLI for a Forgejo: its repositories, issues, pull requests, organizations and users",
@@ -40,18 +40,16 @@ Complete documentation is available at https://github.com/katbyte/forgejo-mcp`,
 		},
 	})
 
-	root.AddCommand(toolsCmd())
-	root.AddCommand(infoCmd())
-	root.AddCommand(serveCmd())
+	f := configureFlags(root)
 
-	if err := configureFlags(root); err != nil {
-		return nil, fmt.Errorf("unable to configure flags: %w", err)
-	}
+	root.AddCommand(toolsCmd(f))
+	root.AddCommand(infoCmd(f))
+	root.AddCommand(serveCmd(f))
 
-	return root, nil
+	return root
 }
 
-func toolsCmd() *cobra.Command {
+func toolsCmd(f *FlagData) *cobra.Command {
 	cmd := &cobra.Command{
 		Use:   "tools",
 		Short: "List the tools and toolsets, and what the current flags would register",
@@ -66,13 +64,13 @@ Needs no server: it reports what would be registered, not what a Forgejo accepts
   forgejo-mcp tools --toolsets all --enable-write --ask # those, each asking first
   forgejo-mcp tools -q                            # names only`,
 		Args:          cobra.NoArgs,
+		PreRunE:       func(cmd *cobra.Command, _ []string) error { return f.load(cmd) },
 		SilenceErrors: true,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			cmd.SilenceUsage = true
 			out := cmd.OutOrStdout()
 			quiet, _ := cmd.Flags().GetBool("quiet")
 
-			f := GetFlags()
 			opts, err := f.ToolOptions()
 			if err != nil {
 				return err
@@ -126,9 +124,9 @@ Needs no server: it reports what would be registered, not what a Forgejo accepts
 				_, _ = fmt.Fprintf(out, "%d ask the person at the client before each call (--ask)\n", asks)
 			}
 			switch {
-			case !f.EnableWrite:
+			case !opts.EnableWrite:
 				_, _ = fmt.Fprintln(out, "only tools that read are listed; --enable-write registers the ones that change something, and --enable-delete beside it the ones that delete; --ask beside them has each ask the person at the client first")
-			case !f.EnableDelete:
+			case !opts.EnableDelete:
 				_, _ = fmt.Fprintln(out, "delete tools are hidden; --enable-delete registers them")
 			default:
 			}
@@ -144,18 +142,19 @@ Needs no server: it reports what would be registered, not what a Forgejo accepts
 	return cmd
 }
 
-func infoCmd() *cobra.Command {
+func infoCmd(f *FlagData) *cobra.Command {
 	return &cobra.Command{
 		Use:           "info",
 		Short:         "Check connectivity and print the Forgejo's version and who the access token is",
 		Long:          `Connects to the configured Forgejo and prints its address and version, and the user the access token belongs to, whom every tool acts as. A Forgejo that cannot be asked, or that refuses the access token, fails the command with the reason.`,
 		Args:          cobra.NoArgs,
+		PreRunE:       func(cmd *cobra.Command, _ []string) error { return f.load(cmd) },
 		SilenceErrors: true,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			cmd.SilenceUsage = true
 			out := cmd.OutOrStdout()
 
-			fj, err := GetFlags().NewClient()
+			fj, err := f.NewClient()
 			if err != nil {
 				return err
 			}

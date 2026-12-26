@@ -9,7 +9,6 @@ dist/
 .tools/npm/
 __pycache__/
 .env
-.forgejo-mcp
 .testenv*.sh
 .coverage/
 api-defs/forgejo-swagger-*.json

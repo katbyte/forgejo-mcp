@@ -9,7 +9,7 @@ import (
 	"github.com/spf13/cobra"
 )
 
-func serveCmd() *cobra.Command {
+func serveCmd(f *FlagData) *cobra.Command {
 	return &cobra.Command{
 		Use:   "serve",
 		Short: "Run the MCP server (stdio by default, HTTP with --listen)",
@@ -30,11 +30,11 @@ each call of a tool that changes or deletes asks the person at the client first.
 The Forgejo is not contacted at start: one that is down is something the tools report,
 not a reason to have no tools.`,
 		Args:          cobra.NoArgs,
+		PreRunE:       func(cmd *cobra.Command, _ []string) error { return f.load(cmd) },
 		SilenceErrors: true,
 		RunE: func(cmd *cobra.Command, _ []string) error {
 			cmd.SilenceUsage = true
 
-			f := GetFlags()
 			fj, err := f.NewClient()
 			if err != nil {
 				return err
@@ -56,18 +56,7 @@ not a reason to have no tools.`,
 			}
 			clog.Log.Infof("registered %d tools for the Forgejo at %s", len(registered), fj.Client.BaseURL)
 
-			return server.Run(cmd.Context(), srv, f.serveOptions())
+			return server.Run(cmd.Context(), srv, f.Serve)
 		},
-	}
-}
-
-// serveOptions is how this tool serves: stdio, or HTTP at --listen behind --auth-token, with the health probe a container asks outside the check.
-func (f *FlagData) serveOptions() server.Options {
-	return server.Options{
-		Listen:      f.Listen,
-		AuthToken:   f.AuthToken,
-		AllowNoAuth: f.AllowNoAuth,
-		Name:        "forgejo-mcp",
-		EnvPrefix:   "FORGEJO",
 	}
 }

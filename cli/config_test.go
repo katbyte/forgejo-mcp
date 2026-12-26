@@ -1,7 +1,6 @@
 package cli
 
 import (
-	"bytes"
 	"os"
 	"path/filepath"
 	"slices"
@@ -9,195 +8,135 @@ import (
 	"testing"
 
 	"github.com/katbyte/forgejo-mcp/tools"
-	"github.com/katbyte/go-kt/clog"
 	"github.com/spf13/cobra"
-	"github.com/spf13/pflag"
 )
 
-// viper is global, so none of these can run in parallel and each resets it.
 const (
 	testServer = "http://forgejo:3000"
-	testUse    = "forgejo-mcp"
-	// on is how a boolean is switched on from the environment or a file
-	on = "true"
 	// a pattern for tools
 	repoGlob = "repo_*"
 )
 
-// load drives the real flag wiring against a temporary home and working directory, with command-line arguments parsed as well.
-func load(t *testing.T, home, wd string, args ...string) *FlagData {
+// load reads a command line as the binary does and fills the rest of the settings from the environment given and the settings file in home.
+// Reading the settings is go-kt's and tested there; what is tested here is that every setting of this tool is read that way.
+func load(t *testing.T, home string, env map[string]string, args ...string) (*FlagData, error) {
 	t.Helper()
 
-	isolate(t)
-	t.Setenv("HOME", home)
-	t.Chdir(wd)
+	root := &cobra.Command{Use: toolName}
+	f := configureFlags(root)
+	f.from.Home = home
+	f.from.Getenv = func(name string) (string, bool) {
+		value, set := env[name]
 
-	root := &cobra.Command{Use: testUse}
-	if err := configureFlags(root); err != nil {
-		t.Fatalf("configureFlags: %v", err)
+		return value, set
 	}
 	if err := root.ParseFlags(args); err != nil {
 		t.Fatalf("ParseFlags: %v", err)
 	}
+	err := f.load(root)
 
-	return GetFlags()
+	return f, err
 }
 
-func write(t *testing.T, dir, body string) {
+// loaded is load with nothing in the environment or the home folder, failing the test when the command line is refused.
+func loaded(t *testing.T, args ...string) *FlagData {
 	t.Helper()
 
-	if err := os.WriteFile(filepath.Join(dir, configName), []byte(body), 0o600); err != nil {
+	f, err := load(t, t.TempDir(), nil, args...)
+	if err != nil {
+		t.Fatalf("%v: %v", args, err)
+	}
+
+	return f
+}
+
+func write(t *testing.T, dir, name, body string) string {
+	t.Helper()
+
+	path := filepath.Join(dir, name)
+	if err := os.WriteFile(path, []byte(body), 0o600); err != nil {
 		t.Fatal(err)
 	}
+
+	return path
 }
 
-// ~/.forgejo-mcp holds the global settings and a project's own file changes the ones it names: the two are merged key by key, so a project file that
-// sets one thing keeps the server and token from home.
-//
-//nolint:paralleltest // viper is global state; these mutate it
-func TestConfigFiles(t *testing.T) {
-	home, project := t.TempDir(), t.TempDir()
-	write(t, home, "SERVER="+testServer+"\nTOKEN=from-home\nTOOLSETS=all\n")
+// A flag beats the environment, and the environment the settings file, for this tool's own settings and the ones every server shares.
+func TestSettingsComeFromFlagsTheEnvironmentAndTheHomeFile(t *testing.T) {
+	t.Parallel()
 
-	t.Run("home alone", func(t *testing.T) {
-		f := load(t, home, t.TempDir())
-		if f.Server != testServer || f.Token != "from-home" || !slices.Equal(f.Toolsets, []string{"all"}) {
-			t.Errorf("flags = %+v", f)
-		}
-	})
-
-	t.Run("a project file changes what it names", func(t *testing.T) {
-		write(t, project, "TOOLSETS=core\nREAD_ONLY=true\n")
-		f := load(t, home, project)
-		if !slices.Equal(f.Toolsets, []string{"core"}) || !f.ReadOnly {
-			t.Errorf("the project's settings were not read: %+v", f)
-		}
-		if f.Server != testServer || f.Token != "from-home" {
-			t.Errorf("the project file lost the server and token from home: %+v", f)
-		}
-	})
-
-	t.Run("no config at all is not an error", func(t *testing.T) {
-		if f := load(t, t.TempDir(), t.TempDir()); f.Server != "" || f.Token != "" || f.ReadOnly {
-			t.Errorf("flags = %+v, want nothing set", f)
-		}
-	})
-
-	t.Run("home is the working directory", func(t *testing.T) {
-		if f := load(t, home, home); f.Server != testServer {
-			t.Errorf("one file read as both = %+v", f)
-		}
-	})
-}
-
-// A flag beats the environment, and the environment a config file, so a container can override what is baked into an image.
-func TestPrecedence(t *testing.T) {
 	home := t.TempDir()
-	write(t, home, "SERVER=http://from-file:3000\nTOKEN=from-file\nLISTEN=:1\n")
+	write(t, home, ".forgejo-mcp", "SERVER=http://from-file:3000\nTOKEN=from-file\nENABLE_WRITE=true\nTOOLSETS=wiki, audit\nLISTEN=:1\nAUTH_TOKEN=from-file\n")
 
-	f := load(t, home, t.TempDir())
-	if f.Server != "http://from-file:3000" || f.Listen != ":1" {
-		t.Errorf("from the file alone = %+v", f)
-	}
-
-	isolate(t)
-	t.Setenv("FORGEJO_SERVER", "http://from-env:3000")
-	t.Setenv("HOME", home)
-	t.Chdir(t.TempDir())
-	root := &cobra.Command{Use: testUse}
-	if err := configureFlags(root); err != nil {
+	f, err := load(t, home, map[string]string{"FORGEJO_SERVER": "http://from-env:3000", "FORGEJO_AUTH_TOKEN": "from-env", "FORGEJO_ENABLE_DELETE": "true", "FORGEJO_DENY_TOOLS": "zzyzx_*"}, flagServer, testServer, "--allow-tools", "zzyzx")
+	if err != nil {
 		t.Fatal(err)
 	}
-	f = GetFlags()
-	if f.Server != "http://from-env:3000" {
-		t.Errorf("server = %v, want the environment's", f.Server)
+	if f.Server != testServer || f.Token != "from-file" {
+		t.Errorf("this tool's settings: server %q, token from the file %t", f.Server, f.Token == "from-file")
 	}
-	// and a key the environment did not set still comes from the file
-	if f.Token != "from-file" {
-		t.Errorf("token = %v, want the config file's", f.Token)
+	if !f.Tools.EnableWrite || !f.Tools.EnableDelete || f.Tools.Ask || !slices.Equal(f.Tools.Toolsets, []string{"wiki", "audit"}) || !slices.Equal(f.Tools.Allow, []string{"zzyzx"}) || !slices.Equal(f.Tools.Deny, []string{"zzyzx_*"}) {
+		t.Errorf("which tools = %+v", f.Tools)
+	}
+	if f.Serve.Listen != ":1" || f.Serve.AuthToken != "from-env" || f.Serve.AllowNoAuth || f.Serve.Name != toolName || f.Serve.EnvPrefix != envPrefix {
+		t.Errorf("how it serves = %+v", f.Serve)
 	}
 
-	if err := root.ParseFlags([]string{flagServer, "http://from-flag:3000"}); err != nil {
-		t.Fatal(err)
-	}
-	if f = GetFlags(); f.Server != "http://from-flag:3000" {
-		t.Errorf("server = %v, want the flag's", f.Server)
+	// with nothing anywhere, nothing is set: the tool only reads, over stdio
+	if f := loaded(t); f.Server != "" || f.Token != "" || f.Tools.EnableWrite || f.Tools.EnableDelete || f.Tools.Ask || f.Serve.Listen != "" || f.Serve.AllowNoAuth {
+		t.Errorf("with nothing given = %+v", f)
 	}
 }
 
-// A config file names a setting the way the environment does, with or without the prefix: READ_ONLY or FORGEJO_READ_ONLY for --read-only. viper
-// matches a file's keys against the flags' own spelling, so every two-word setting in a file would be ignored without a word.
-func TestConfigFileTwoWordKeys(t *testing.T) {
-	for name, body := range map[string]string{
-		"without the prefix": "SERVER=" + testServer + "\nENABLE_WRITE=true\nENABLE_DELETE=true\nALLOW_TOOLS=repo_*,server_info\nDENY_TOOLS=*_get\nAUTH_TOKEN=s3cret\nALLOW_NO_AUTH=true\n",
-		"with the prefix":    "FORGEJO_SERVER=" + testServer + "\nFORGEJO_ENABLE_WRITE=true\nFORGEJO_ENABLE_DELETE=true\nFORGEJO_ALLOW_TOOLS=repo_*,server_info\nFORGEJO_DENY_TOOLS=*_get\nFORGEJO_AUTH_TOKEN=s3cret\nFORGEJO_ALLOW_NO_AUTH=true\n",
+// --config names a settings file to read in place of the one in home, and a name in either that is no setting stops the start. --read-only was a
+// setting once: a file that still holds it is told so, and not quietly left to do nothing.
+func TestTheSettingsFile(t *testing.T) {
+	t.Parallel()
+
+	home, elsewhere := t.TempDir(), t.TempDir()
+	write(t, home, ".forgejo-mcp", "SERVER=http://from-home:3000\nTOKEN=from-home\n")
+	named := write(t, elsewhere, "work", "SERVER=http://from-named:3000\n")
+
+	for name, how := range map[string]struct {
+		env  map[string]string
+		args []string
+	}{
+		"the flag":     {nil, []string{"--config", named}},
+		"the variable": {map[string]string{"FORGEJO_CONFIG": named}, nil},
 	} {
-		home := t.TempDir()
-		write(t, home, body)
-		f := load(t, home, t.TempDir())
-		if f.Server != testServer || !f.EnableWrite || !f.EnableDelete || !f.AllowNoAuth || f.AuthToken != "s3cret" || !slices.Equal(f.AllowTools, []string{repoGlob, "server_info"}) || !slices.Equal(f.DenyTools, []string{"*_get"}) {
-			t.Errorf("%s: flags = %+v", name, f)
+		if f, err := load(t, home, how.env, how.args...); err != nil || f.Server != "http://from-named:3000" || f.Token != "" {
+			t.Errorf("a file named by %s: server %q, token set %t, %v; want the named file alone", name, f.Server, f.Token != "", err)
 		}
 	}
 
-	// and each still loses to the environment
-	home := t.TempDir()
-	write(t, home, "AUTH_TOKEN=from-file\n")
-	isolate(t)
-	t.Setenv("FORGEJO_AUTH_TOKEN", "from-env")
-	t.Setenv("FORGEJO_READ_ONLY", on)
-	t.Setenv("HOME", home)
-	t.Chdir(t.TempDir())
-	if err := configureFlags(&cobra.Command{Use: testUse}); err != nil {
-		t.Fatal(err)
-	}
-	if f := GetFlags(); f.AuthToken != "from-env" || !f.ReadOnly {
-		t.Errorf("flags = %+v, want the environment's", f)
-	}
-}
-
-// Every flag has its environment variable, named for it with the tool's prefix, so a setting can be given either way and neither is forgotten.
-//
-//nolint:paralleltest // viper is global state; these mutate it
-func TestEnvironmentBindings(t *testing.T) {
-	isolate(t)
-
-	root := &cobra.Command{Use: testUse}
-	if err := configureFlags(root); err != nil {
-		t.Fatal(err)
-	}
-
-	bound := 0
-	root.PersistentFlags().VisitAll(func(flag *pflag.Flag) {
-		bound++
-		want := "FORGEJO_" + strings.ToUpper(strings.ReplaceAll(flag.Name, "-", "_"))
-		if envNames[flag.Name] != want {
-			t.Errorf("--%s is bound to %q, want %s", flag.Name, envNames[flag.Name], want)
+	const token = "a-token-no-error-may-hold"
+	for name, body := range map[string]string{"READ_ONLY": "SERVER=" + testServer + "\nREAD_ONLY=true\n", "ENABLE_WRITES": "ENABLE_WRITES=true\nTOKEN=" + token + "\n"} {
+		wrong := t.TempDir()
+		path := write(t, wrong, ".forgejo-mcp", body)
+		if _, err := load(t, wrong, nil); err == nil || !strings.Contains(err.Error(), name+" in "+path+" names no setting") || strings.Contains(err.Error(), token) {
+			t.Errorf("a file holding %s: %v, want the start stopped naming it and the file", name, err)
 		}
-	})
-	if bound != len(envNames) {
-		t.Errorf("%d flags and %d environment variables: each flag has one and no variable is left over", bound, len(envNames))
 	}
 }
 
 // The client is made only with a server and a token, as every Forgejo call this tool makes needs one, and an address that will not do is refused before
 // anything is asked of it.
-//
-//nolint:paralleltest // viper is global state; these mutate it
 func TestNewClient(t *testing.T) {
-	if _, err := load(t, t.TempDir(), t.TempDir()).NewClient(); err == nil || !strings.Contains(err.Error(), "no server is configured") || !strings.Contains(err.Error(), "FORGEJO_SERVER") {
+	t.Parallel()
+
+	if _, err := loaded(t).NewClient(); err == nil || !strings.Contains(err.Error(), "no server is configured") || !strings.Contains(err.Error(), "FORGEJO_SERVER") {
 		t.Errorf("no server = %v", err)
 	}
-	if _, err := load(t, t.TempDir(), t.TempDir(), flagServer, testServer, flagToken, "  ").NewClient(); err == nil || !strings.Contains(err.Error(), "no access token is configured") || !strings.Contains(err.Error(), "FORGEJO_TOKEN") {
+	if _, err := loaded(t, flagServer, testServer, flagToken, "  ").NewClient(); err == nil || !strings.Contains(err.Error(), "no access token is configured") || !strings.Contains(err.Error(), "FORGEJO_TOKEN") {
 		t.Errorf("a server and no token = %v", err)
 	}
 
-	fj, err := load(t, t.TempDir(), t.TempDir(), flagServer, testServer+"/", flagToken, " a-token ").NewClient()
+	fj, err := loaded(t, flagServer, testServer+"/", flagToken, " a-token ").NewClient()
 	if err != nil || fj.Client.BaseURL != testServer {
 		t.Errorf("a server and a token = %v, %v", fj, err)
 	}
 
-	if _, err := load(t, t.TempDir(), t.TempDir(), flagServer, "ftp://forgejo", flagToken, "a-token").NewClient(); err == nil || !strings.Contains(err.Error(), "must be the address") {
+	if _, err := loaded(t, flagServer, "ftp://forgejo", flagToken, "a-token").NewClient(); err == nil || !strings.Contains(err.Error(), "must be the address") {
 		t.Errorf("an address that is none = %v", err)
 	}
 }
@@ -206,7 +145,7 @@ func TestNewClient(t *testing.T) {
 func options(t *testing.T, args ...string) tools.Options {
 	t.Helper()
 
-	opts, err := load(t, t.TempDir(), t.TempDir(), args...).ToolOptions()
+	opts, err := loaded(t, args...).ToolOptions()
 	if err != nil {
 		t.Fatalf("%v: %v", args, err)
 	}
@@ -216,9 +155,9 @@ func options(t *testing.T, args ...string) tools.Options {
 
 // The binary registers core and the audits unless told otherwise, with nothing that changes anything, and an allow list given with no toolsets chooses
 // from every tool.
-//
-//nolint:paralleltest // viper is global state; these mutate it
 func TestToolOptions(t *testing.T) {
+	t.Parallel()
+
 	opts := options(t)
 	if !slices.Equal(opts.Toolsets, DefaultToolsets) || !slices.Equal(DefaultToolsets, []string{"core", "audit"}) || opts.EnableWrite || opts.EnableDelete || len(opts.Allow) != 0 {
 		t.Errorf("with nothing asked for = %+v", opts)
@@ -229,58 +168,23 @@ func TestToolOptions(t *testing.T) {
 		t.Errorf("an allow list alone = %+v, want it to choose from every tool", opts)
 	}
 
-	opts = options(t, "--toolsets", "wiki,all", "--allow-tools", repoGlob, "--deny-tools", "*_get", "--enable-write", "--enable-delete")
+	opts = options(t, "--toolsets", "wiki,all", "--allow-tools", repoGlob, "--deny-tools", "*_get", "--enable-write", flagDelete)
 	if !slices.Equal(opts.Toolsets, []string{"wiki", "all"}) || !slices.Equal(opts.Allow, []string{repoGlob}) || !slices.Equal(opts.Deny, []string{"*_get"}) || !opts.EnableWrite || !opts.EnableDelete {
 		t.Errorf("everything asked for = %+v", opts)
 	}
 }
 
-// A session only reads unless writes are enabled. --read-only is taken, as the other servers are started with it, and says what is already so; beside
-// --enable-write it is a contradiction.
+// A session only reads unless writes are enabled, and deletes and asking are changes: each is refused with writes off, naming this tool's variable.
 func TestTheWriteSwitch(t *testing.T) {
-	if opts := options(t, "--read-only"); opts.EnableWrite || opts.EnableDelete {
-		t.Errorf("--read-only = %+v", opts)
-	}
+	t.Parallel()
+
 	if opts := options(t, "--enable-write"); !opts.EnableWrite || opts.EnableDelete {
 		t.Errorf("--enable-write = %+v, want writes and no deletes", opts)
 	}
 
-	if _, err := load(t, t.TempDir(), t.TempDir(), "--read-only", "--enable-write").ToolOptions(); err == nil || !strings.Contains(err.Error(), "contradict") {
-		t.Errorf("--read-only beside --enable-write = %v", err)
-	}
-
-	// from the environment and from a file, as every setting
-	isolate(t)
-	t.Setenv("FORGEJO_ENABLE_WRITE", on)
-	if err := configureFlags(&cobra.Command{Use: testUse}); err != nil {
-		t.Fatal(err)
-	}
-	if f := GetFlags(); !f.EnableWrite {
-		t.Error("FORGEJO_ENABLE_WRITE=true did not enable writes")
-	}
-	home := t.TempDir()
-	write(t, home, "ENABLE_WRITE=true\n")
-	if f := load(t, home, t.TempDir()); !f.EnableWrite {
-		t.Error("ENABLE_WRITE=true in the config file did not enable writes")
-	}
-}
-
-// A line the config file's reader cannot read is said to be wrong without being repeated: it may be the one holding a token or a key.
-//
-//nolint:paralleltest // viper is global state, and so is the log
-func TestABadConfigLineIsNotRepeated(t *testing.T) {
-	const key = "Q_CFNjTuj7aj-not-a-real-token"
-
-	var logged bytes.Buffer
-	was := clog.Log.Out
-	clog.Log.SetOutput(&logged)
-	t.Cleanup(func() { clog.Log.SetOutput(was) })
-
-	home := t.TempDir()
-	write(t, home, "SERVER="+testServer+"\nauth-token="+key+"\n")
-	load(t, home, t.TempDir())
-
-	if said := logged.String(); !strings.Contains(said, filepath.Join(home, configName)) || !strings.Contains(said, "each line is NAME=value") || strings.Contains(said, key) {
-		t.Errorf("logged %q", said)
+	for _, alone := range []string{flagDelete, "--ask"} {
+		if _, err := loaded(t, alone).ToolOptions(); err == nil || !strings.Contains(err.Error(), alone+" needs --enable-write (FORGEJO_ENABLE_WRITE=true)") {
+			t.Errorf("%s with writes off = %v", alone, err)
+		}
 	}
 }

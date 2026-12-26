@@ -245,7 +245,6 @@ func TestBinaryRegistersWhatTheFlagsAsk(t *testing.T) {
 		{name: "the default set is core and the audits", want: []string{"server_info", "repo_list", "repo_get", "audit_all", "audit_users"}, unwanted: []string{"issue_list", "repo_create", "repo_delete"}},
 		{name: "a toolset from the environment", env: []string{"FORGEJO_TOOLSETS=wiki"}, want: []string{"wiki_list", "wiki_read", "repo_list"}, unwanted: []string{"wiki_write", "wiki_delete", "audit_all"}},
 		{name: "nothing writes unless it is said to", args: []string{"--toolsets", "all"}, want: []string{"issue_list", "pull_get", "file_read"}, unwanted: []string{"issue_create", "pull_merge", "repo_delete"}},
-		{name: "--read-only says the same out loud", args: []string{"--toolsets", "all", "--read-only"}, want: []string{"issue_list"}, unwanted: []string{"issue_create", "repo_delete"}},
 		{name: "--enable-write registers what changes and nothing that deletes", args: []string{"--toolsets", "all", "--enable-write"}, want: []string{"issue_create", "file_write", "pull_merge"}, unwanted: []string{"repo_delete", "branch_delete", "file_delete"}},
 		{name: "a family is a toolset of its own", args: []string{"--toolsets", "tag", "--enable-write"}, want: []string{"tag_list", "tag_create", "server_info"}, unwanted: []string{"tag_delete", "branch_create", "release_create"}},
 		{name: "both from the environment register what deletes too", env: []string{"FORGEJO_TOOLSETS=all", "FORGEJO_ENABLE_WRITE=true", "FORGEJO_ENABLE_DELETE=true"}, want: []string{"repo_delete", "issue_create", "admin_user_delete"}},
@@ -273,9 +272,8 @@ func TestBinaryRegistersWhatTheFlagsAsk(t *testing.T) {
 	}
 }
 
-// A .forgejo-mcp in the working directory is how a project configures the binary without putting a token in .mcp.json, and it is read before
-// $HOME's.
-func TestBinaryReadsTheConfigFileInTheWorkingDirectory(t *testing.T) {
+// A .forgejo-mcp in the home folder configures the binary without putting a token in .mcp.json. One in the folder it is started in is not read.
+func TestBinaryReadsTheSettingsFileInTheHomeFolder(t *testing.T) {
 	dir := t.TempDir()
 	config := "server=" + world.Server + "\ntoken=" + world.Token + "\ntoolsets=wiki\nenable_write=true\n"
 	if err := os.WriteFile(filepath.Join(dir, ".forgejo-mcp"), []byte(config), 0o600); err != nil {
@@ -283,11 +281,11 @@ func TestBinaryReadsTheConfigFileInTheWorkingDirectory(t *testing.T) {
 	}
 
 	// nothing in the environment: the file is all it has
-	session, _, _ := stdio(t, dir, bareEnv(t))
+	session, _, _ := stdio(t, t.TempDir(), []string{"PATH=" + os.Getenv("PATH"), "HOME=" + dir})
 
 	// the toolset, and a setting of two words spelled the way the environment spells it
 	if listed := toolNamesOf(t, session); !slices.Contains(listed, "wiki_write") || slices.Contains(listed, "wiki_delete") || slices.Contains(listed, "issue_create") {
-		t.Errorf("the toolset and the write switch in the config file were not used: %v", listed)
+		t.Errorf("the toolset and the write switch in the settings file were not used: %v", listed)
 	}
 	asAdmin(t, session)
 }
@@ -484,7 +482,7 @@ func TestBinaryRefusesAStartItCannotMake(t *testing.T) {
 		{name: "a toolset that does not exist", args: []string{"--toolsets", "zzyzx"}, says: "zzyzx"},
 		{name: "an allow pattern matching nothing", args: []string{"--allow-tools", "zzyzx_*"}, says: "zzyzx_*"},
 		{name: "deleting with no leave to change", args: []string{"--enable-delete"}, says: "--enable-delete needs --enable-write"},
-		{name: "reading only and changing at once", args: []string{"--read-only", "--enable-write"}, says: "contradict each other"},
+		{name: "a setting long gone", args: []string{"--read-only"}, says: "unknown flag: --read-only"},
 		{name: "a flag there is none of", args: []string{"--zzyzx"}, says: "zzyzx"},
 	} {
 		t.Run(c.name, func(t *testing.T) {
