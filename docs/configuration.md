@@ -12,7 +12,7 @@ Every option can be passed as a command-line flag, an environment variable, or a
 | `FORGEJO_TOOLSETS` | `--toolsets` | the groups of tools to load, `core,audit` unless set; see [toolsets.md](toolsets.md) |
 | `FORGEJO_ALLOW_TOOLS` | `--allow-tools` | load these tools too, by name or a pattern such as `repo_*` |
 | `FORGEJO_DENY_TOOLS` | `--deny-tools` | never load these tools, by name or a pattern such as `*_delete` |
-| `FORGEJO_LOG` | | log level (`WARN` default; `DEBUG`, `TRACE`, ...) |
+| `FORGEJO_LOG` | `--log` | log level (`WARN` default; `DEBUG`, `TRACE`, ...) |
 | `FORGEJO_LISTEN` | `--listen` | serve over HTTP on this address (e.g. `:8080`) instead of stdio |
 | `FORGEJO_AUTH_TOKEN` | `--auth-token` | the token clients must send over HTTP; required with `--listen` |
 | `FORGEJO_ALLOW_NO_AUTH` | `--allow-no-auth` | serve HTTP with no token at all: anyone who can reach the port can use every tool |
