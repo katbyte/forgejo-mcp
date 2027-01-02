@@ -17,6 +17,13 @@ Lets a model read and look after the repositories, issues, pull requests and eve
 go install github.com/katbyte/forgejo-mcp@latest
 ```
 
+Every release is signed with cosign and carries a record of how it was built. To check a download, or the image:
+
+```bash
+gh attestation verify forgejo-mcp_*_linux_amd64.tar.gz --repo katbyte/forgejo-mcp
+gh attestation verify oci://ghcr.io/katbyte/forgejo-mcp:latest --repo katbyte/forgejo-mcp
+```
+
 ## Quick start
 
 Make an access token in Forgejo under Settings, Applications, then register it with Claude Code:

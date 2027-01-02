@@ -30,5 +30,7 @@ locale = "en"
 # linter names
 decorder = "decorder"
 importas = "importas"
+# the file a release's build record is published in
+intoto = "intoto"
 # Forgejo's own name for the field holding who committed a wiki page's change, kept as its API spells it
 commiter = "commiter"
